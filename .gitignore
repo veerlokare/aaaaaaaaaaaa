@@ -1,0 +1,33 @@
+# Agent & Workspace Internals
+.agents/
+.partner-code/
+SRC/
+stitch_tokyotokens_discord_community_website/
+stitch_tokyotokens_discord_community_website.zip
+TAILORING PROMPT.txt
+
+# Secrets & Environment
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Dependencies & Build Caches
+node_modules/
+dist/
+build/
+
+# Logs, OS & Editor Caches
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local QA checkpoint and browser artifacts
+.qa-checkpoint/
+.qa/
+.codex/
+.aws/
