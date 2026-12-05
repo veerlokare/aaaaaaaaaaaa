@@ -38,19 +38,19 @@
     },
 
     supabase: {
-      // Optional public Supabase project URL and anon/publishable key.
-      // Leave empty to run 100% client-side with the deterministic Local Assistant.
-      url: '',
-      anonKey: '',
+      // Public Supabase project URL and publishable key (safe to expose in frontend)
+      // Server-side secrets (GROQ_API_KEY, service_role) stored in Edge Function environment
+      url: 'https://fvfzsgzijyczctkhowth.supabase.co',
+      anonKey: 'sb_publishable_Xzeh0VkMhML8QYtu5KV4iw_6J2PwxY-',
       proxyFunction: 'ai-proxy'
     },
 
     ai: {
-      provider: 'local', // 'local' | 'groq' | 'gemini'
+      provider: 'groq', // 'local' | 'groq' | 'gemini'
       timeout: 8000,
       availableProviders: [
         { id: 'local', label: 'Local Assistant (Offline-Safe)' },
-        { id: 'groq', label: 'Groq (via Supabase Proxy)' },
+        { id: 'groq', label: 'Groq (Lightning Fast LLM)' },
         { id: 'gemini', label: 'Gemini (via Supabase Proxy)' }
       ]
     },
