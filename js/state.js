@@ -32,39 +32,39 @@
       bentoMode: 'overview',
       sandbox: {
         mode: 'fast',
-        input: 'Analyze customer onboarding drop-off and recommend 3 automated fixes.',
+        input: 'Analyze sample data and provide insights for demonstration purposes.',
         lastRunAt: isoAgo(8),
         lastLatencyMs: 38,
-        lastSource: 'Local Fallback',
+        lastSource: 'Local Assistant',
         lastOutput: {
           status: 'success',
           mode: 'fast',
           confidence: 0.98,
           summary:
-            'Ready for live demo. Wire Supabase Edge Proxy or /api/predict to stream external responses.',
+            'Demo-ready interface with theme switching and local persistence.',
           highlights: [
-            '01. Instant dark-first UI with light mode toggle',
-            '02. Automatic fallback response if offline on stage',
-            '03. Sub-50ms animated state transitions'
+            '01. Fast UI with dark-first design and light mode',
+            '02. Automatic offline fallback for reliable demos',
+            '03. Sub-50ms state transitions with smooth animations'
           ]
         }
       },
       analyzer: {
         preset: 'fast',
-        query: 'https://github.com/team/hackathon-2026',
-        targetTitle: 'Sample Evaluation Target',
-        targetSub: 'Target: hackathon-2026 · 18 checks passed',
+        query: 'https://example.com/sample-target',
+        targetTitle: 'Sample Analysis Target',
+        targetSub: 'Target: sample-target · 18 checks passed',
         score: 94.2,
         passed: 18,
         warnings: 1,
         latencyMs: 42,
         badge: 'OPTIMAL (94.2%)',
-        meta: 'ANALYSIS READY · PRESET A',
+        meta: 'ANALYSIS READY · MODE A',
         breakdown: [
-          { check: 'Schema & Input Contract', status: 'passed', score: 99 },
-          { check: 'Latency Budget (<100ms)', status: 'passed', score: 96 },
-          { check: 'Offline Fallback Resilience', status: 'passed', score: 95 },
-          { check: 'Edge Rate-Cap Advisory', status: 'warning', score: 87 }
+          { check: 'Data Structure Validation', status: 'passed', score: 99 },
+          { check: 'Performance Budget (<100ms)', status: 'passed', score: 96 },
+          { check: 'Offline Capability Check', status: 'passed', score: 95 },
+          { check: 'Rate Limit Advisory', status: 'warning', score: 87 }
         ]
       },
       filters: {
@@ -77,85 +77,85 @@
       records: [
         {
           id: 'rec-101',
-          title: 'Edge Auth Gateway',
-          category: 'Gateway',
+          title: 'Sample Item Alpha',
+          category: 'Category A',
           status: 'High Priority',
           score: 97.4,
           latencyMs: 12,
           throughput: 420,
-          owner: 'Person B',
-          summary: 'Validates incoming request payloads, enforces size limits, and protects edge endpoints.',
-          tags: ['edge', 'security', 'low-latency'],
+          owner: 'Team Member 1',
+          summary: 'Demonstrates high-priority workflow with excellent performance metrics.',
+          tags: ['demo', 'sample', 'high-score'],
           createdAt: isoAgo(180),
           updatedAt: isoAgo(6)
         },
         {
           id: 'rec-102',
-          title: 'Streaming Inference Worker',
-          category: 'Inference',
+          title: 'Sample Item Beta',
+          category: 'Category B',
           status: 'In Progress',
           score: 93.8,
           latencyMs: 38,
           throughput: 315,
-          owner: 'Person B',
-          summary: 'Processes live payloads with deterministic local fallback and automatic retry logic.',
-          tags: ['ai', 'fallback', 'pipeline'],
+          owner: 'Team Member 2',
+          summary: 'Currently active workflow showing solid performance indicators.',
+          tags: ['active', 'processing', 'workflow'],
           createdAt: isoAgo(150),
           updatedAt: isoAgo(14)
         },
         {
           id: 'rec-103',
-          title: 'Telemetry Report Exporter',
-          category: 'Analytics',
-          status: 'Done',
+          title: 'Sample Item Gamma',
+          category: 'Category C',
+          status: 'Completed',
           score: 99.1,
           latencyMs: 19,
           throughput: 280,
-          owner: 'Person A',
-          summary: 'Packages live KPIs, records, and structured JSON/CSV outputs for instant stage demos.',
-          tags: ['csv', 'json', 'demo'],
+          owner: 'Team Member 1',
+          summary: 'Successfully completed workflow with optimal results.',
+          tags: ['completed', 'verified', 'success'],
           createdAt: isoAgo(140),
           updatedAt: isoAgo(25)
         },
         {
           id: 'rec-104',
-          title: 'Anomaly Drift Detector',
-          category: 'Security',
-          status: 'Flagged',
+          title: 'Sample Item Delta',
+          category: 'Category D',
+          status: 'Needs Review',
           score: 76.5,
           latencyMs: 84,
           throughput: 110,
-          owner: 'Person B',
-          summary: 'Flags outlier response latencies and confidence dips above the 75ms threshold.',
-          tags: ['alerts', 'monitoring'],
+          owner: 'Team Member 2',
+          summary: 'Requires attention due to performance below threshold.',
+          tags: ['review', 'attention', 'monitoring'],
           createdAt: isoAgo(110),
           updatedAt: isoAgo(34)
         },
         {
           id: 'rec-105',
-          title: 'Bloom Motion Orchestrator',
-          category: 'Automation',
-          status: 'Done',
+          title: 'Sample Item Epsilon',
+          category: 'Category E',
+          status: 'Completed',
           score: 96.2,
           latencyMs: 16,
           throughput: 390,
-          owner: 'Person A',
-          summary: 'Coordinates GPU-accelerated title-hopping mascot movement and scroll-reveal animations.',
-          tags: ['ui', 'svg', 'motion'],
+          owner: 'Team Member 1',
+          summary: 'High-quality completed workflow with excellent metrics.',
+          tags: ['completed', 'optimized', 'quality'],
           createdAt: isoAgo(95),
           updatedAt: isoAgo(42)
         },
         {
           id: 'rec-106',
-          title: 'Batch Schema Normalizer',
-          category: 'Gateway',
+          title: 'Sample Item Zeta',
+          category: 'Category A',
           status: 'In Progress',
           score: 89.4,
           latencyMs: 47,
           throughput: 245,
-          owner: 'Person B',
-          summary: 'Normalizes incoming records across domains for instant hackathon problem adaptation.',
-          tags: ['crud', 'schema'],
+          owner: 'Team Member 2',
+          summary: 'Active workflow demonstrating domain adaptability.',
+          tags: ['adaptable', 'flexible', 'demo'],
           createdAt: isoAgo(70),
           updatedAt: isoAgo(55)
         }
@@ -164,29 +164,29 @@
         {
           id: 'act-1',
           type: 'system',
-          title: 'Prototype Initialized',
-          detail: 'Seeded 6 realistic demonstration records with local persistence.',
+          title: 'Application Initialized',
+          detail: 'Loaded 6 demonstration records with local persistence enabled.',
           timestamp: isoAgo(2)
         },
         {
           id: 'act-2',
           type: 'analyze',
-          title: 'Diagnostic Audit Completed',
-          detail: 'Preset A scored 94.2% across 18 passed checks (42ms).',
+          title: 'Analysis Completed',
+          detail: 'Quick mode completed with 94.2% score across 18 checks (42ms).',
           timestamp: isoAgo(9)
         },
         {
           id: 'act-3',
           type: 'update',
-          title: 'Edge Auth Gateway Verified',
-          detail: 'Latency stabilized at 12ms with 97.4% confidence.',
+          title: 'Sample Item Alpha Updated',
+          detail: 'Performance verified at 12ms with 97.4% score.',
           timestamp: isoAgo(19)
         },
         {
           id: 'act-4',
           type: 'alert',
-          title: 'Latency Spike Flagged',
-          detail: 'Anomaly Drift Detector crossed 75ms warning budget (84ms).',
+          title: 'Performance Alert',
+          detail: 'Sample Item Delta response time exceeded threshold (84ms).',
           timestamp: isoAgo(34)
         }
       ],
@@ -194,8 +194,8 @@
         {
           id: 'notif-1',
           type: 'success',
-          title: 'Prototype Ready',
-          message: 'Dark-first UI & offline-safe data engine loaded.',
+          title: 'Application Ready',
+          message: 'Interface loaded with demo data and local persistence.',
           read: false,
           timestamp: isoAgo(1)
         }

@@ -12,9 +12,9 @@
 
   var APP_CONFIG = {
     appName: 'ProjectName',
-    appTagline: 'Hackathon 2026 Starter Template',
+    appTagline: 'Hackathon 2026 Starter',
     appDescription:
-      'Modular dark-first operational command center with live metrics, diagnostic scoring, stream monitoring, and an offline-safe AI copilot.',
+      'Domain-neutral hackathon boilerplate with analytics, data management, interactive UI, and AI assistant. Rapidly adaptable to any problem statement.',
     version: '1.0.0',
     schemaVersion: 1,
     storageKey: 'nypo-boilerplate-v1',
@@ -68,34 +68,34 @@
       heroHeadline: 'Your bold one-line hackathon pitch goes here',
       heroSubtitle:
         'Describe the problem you solve and the core magic of your prototype in two crisp sentences for judges and live testers.',
-      recordSingular: 'Pipeline Item',
-      recordPlural: 'Pipeline Items',
-      metricLabel: 'Confidence Score',
-      latencyLabel: 'Latency (ms)',
-      categoryLabel: 'Workflow Layer',
-      categories: ['Gateway', 'Inference', 'Analytics', 'Automation', 'Security'],
-      mascotName: 'Bloom AI',
-      mascotRole: 'Context-aware hackathon copilot',
+      recordSingular: 'Item',
+      recordPlural: 'Items',
+      metricLabel: 'Score',
+      latencyLabel: 'Response Time (ms)',
+      categoryLabel: 'Category',
+      categories: ['Category A', 'Category B', 'Category C', 'Category D', 'Category E'],
+      mascotName: 'Bloom',
+      mascotRole: 'Your AI assistant',
       mascotDefaultTip:
         'Hi! Scroll down to explore features, or click me to ask AI anything!',
       quickPrompts: [
         'Explain this page',
         'Analyze data',
         'Give tips',
-        'Top & lowest metrics'
+        'Show insights'
       ],
       marqueeRowA: [
-        'Real-Time Inference',
-        'Zero-Config API',
-        'Edge Caching',
-        'Type-Safe Pipeline',
-        'Open Source Core'
+        'Rapid Development',
+        'Modern UI Design',
+        'Data Analytics',
+        'Offline Capable',
+        'Mobile Responsive'
       ],
       marqueeRowB: [
-        'FastAPI / Node Backend',
-        'Sub-100ms Latency',
-        'REST + WebSocket Ready',
-        'Automated Scoring',
+        'Pure JavaScript',
+        'No Build Step',
+        'GitHub Pages Ready',
+        'AI Assistant',
         'Dark & Light Mode'
       ]
     },
@@ -105,40 +105,40 @@
         id: 'High Priority',
         label: 'High Priority',
         tone: 'primary',
-        description: 'Critical path items prioritized for immediate execution'
+        description: 'Important items requiring immediate attention'
       },
       {
         id: 'In Progress',
         label: 'In Progress',
         tone: 'secondary',
-        description: 'Active workflows currently executing or under review'
+        description: 'Currently active or under review'
       },
       {
-        id: 'Done',
-        label: 'Done',
+        id: 'Completed',
+        label: 'Completed',
         tone: 'success',
-        description: 'Verified and completed items ready for demo'
+        description: 'Finished and verified items'
       },
       {
-        id: 'Flagged',
-        label: 'Flagged',
+        id: 'Needs Review',
+        label: 'Needs Review',
         tone: 'warning',
-        description: 'Items requiring attention, tuning, or anomaly inspection'
+        description: 'Items requiring attention or further inspection'
       }
     ],
 
     presets: {
       fast: {
         id: 'fast',
-        label: 'Preset A · Fast Mode',
-        tag: 'FAST',
-        description: 'Quick heuristic pass for live stage demos.'
+        label: 'Mode A · Quick',
+        tag: 'QUICK',
+        description: 'Fast processing for quick results'
       },
       deep: {
         id: 'deep',
-        label: 'Preset B · Deep Analysis',
-        tag: 'DEEP',
-        description: 'Full multi-step model evaluation and verification.'
+        label: 'Mode B · Detailed',
+        tag: 'DETAILED',
+        description: 'Comprehensive analysis with full details'
       }
     }
   };

@@ -4,7 +4,14 @@
 SRC/
 stitch_tokyotokens_discord_community_website/
 stitch_tokyotokens_discord_community_website.zip
+
+# Obsolete Development Files (archived, not runtime)
 TAILORING PROMPT.txt
+STATE-A.md
+STATE-B.md
+STATE.md
+live-sync.sh
+.hackathon/PROMPTS-OLD.md
 
 # Secrets & Environment
 .env
@@ -31,3 +38,4 @@ Thumbs.db
 .qa/
 .codex/
 .aws/
+QA_REPORT.txt
