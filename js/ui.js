@@ -272,9 +272,9 @@
       node.textContent = brandName;
     });
     if ($('footerCopyright')) {
-      $('footerCopyright').textContent = '© 2026 ' + brandName + ', Hackathon Edition';
+      $('footerCopyright').textContent = '© 2026 ' + brandName;
     }
-    document.title = brandName + ' — Hackathon Starter Template';
+    document.title = brandName + ' — Virtual Lost & Found';
 
     if (cfg.domain) {
       var badge = $('heroTrackBadge');
@@ -349,7 +349,7 @@
     var body = el('div', 'flex-1');
     body.appendChild(el('p', 'font-label text-label-sm text-light-on-surface dark:text-dark-on-surface', title));
     body.appendChild(
-      el('p', 'font-body text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant', message)
+      el('p', 'font-body text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant', message)
     );
     toast.appendChild(iconSpan);
     toast.appendChild(body);
@@ -415,6 +415,10 @@
   }
 
   function populateRecordForm(record) {
+    if (global.LFUI) {
+      global.LFUI.populatePostForm(record);
+      return;
+    }
     var cfg = getConfig();
     var categories = (cfg.domain && cfg.domain.categories) || ['Gateway', 'Inference', 'Analytics'];
     var statuses = (cfg.statuses || []).map(function (s) { return s.id; });
@@ -454,6 +458,10 @@
   }
 
   function populateDetailModal(recordId) {
+    if (global.LFUI) {
+      global.LFUI.populateDetail(recordId);
+      return;
+    }
     var rec = global.AppEngine.getById(recordId);
     if (!rec) return;
     global.AppState.setState({ selectedRecordId: rec.id }, { type: 'select-record' });
@@ -484,7 +492,7 @@
       ['Owner', rec.owner]
     ].forEach(function (pair) {
       var box = el('div', 'rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low p-3');
-      box.appendChild(el('div', 'font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant', pair[0]));
+      box.appendChild(el('div', 'font-label text-[13px] text-light-on-surface-variant dark:text-dark-on-surface-variant', pair[0]));
       box.appendChild(el('div', 'font-headline text-title-md mt-0.5 tabular-nums', pair[1]));
       metricsGrid.appendChild(box);
     });
@@ -494,7 +502,7 @@
       var tagsWrap = el('div', 'flex flex-wrap gap-1.5');
       rec.tags.forEach(function (tag) {
         tagsWrap.appendChild(
-          el('span', 'px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-[11px]', '#' + tag)
+          el('span', 'px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-[13px]', '#' + tag)
         );
       });
       body.appendChild(tagsWrap);
@@ -510,7 +518,7 @@
      NAVIGATION
      ------------------------------------------------------------------------ */
   function navigate(viewId, updateHash) {
-    var validViews = ['home', 'metrics', 'analyzer', 'monitor', 'settings'];
+    var validViews = ['home', 'metrics', 'messages', 'monitor', 'settings'];
     var target = validViews.indexOf(viewId) !== -1 ? viewId : 'home';
 
     global.AppState.setState({ activeView: target }, { type: 'navigate' });
@@ -534,7 +542,8 @@
   }
 
   function renderViewVisibility(activeView) {
-    var views = ['home', 'metrics', 'analyzer', 'monitor', 'settings'];
+    document.body.setAttribute('data-view', activeView);
+    var views = ['home', 'metrics', 'messages', 'monitor', 'settings'];
     views.forEach(function (v) {
       var node = $('view-' + v);
       if (node) node.classList.toggle('hidden', v !== activeView);
@@ -559,7 +568,7 @@
     if (heroGlowB) heroGlowB.classList.toggle('hidden', !isHome);
 
     if (topFrame) {
-      topFrame.classList.toggle('min-h-[720px]', isHome);
+      topFrame.classList.toggle('min-h-[520px]', isHome);
       topFrame.classList.toggle('bg-gradient-to-br', !isHome);
       topFrame.classList.toggle('from-light-primary', !isHome);
       topFrame.classList.toggle('via-light-primary-container', !isHome);
@@ -568,36 +577,36 @@
 
     var subMeta = {
       metrics: {
-        eyebrow: 'FEATURE 01 · LIVE METRICS',
-        title: 'Real-Time Metrics & Pool Capacity',
-        subtitle: 'Swap these 3 cards with your hackathon\'s live counters, model usage stats, or dataset totals.',
-        showRefresh: true,
-        secondaryText: 'Open Feature 2',
-        secondaryView: 'analyzer'
+        eyebrow: '',
+        title: 'Stats',
+        subtitle: 'How many items are back with their owners.',
+        showRefresh: false,
+        secondaryText: '',
+        secondaryView: ''
       },
-      analyzer: {
-        eyebrow: 'FEATURE 02 · INTERACTIVE ANALYZER',
-        title: 'Diagnostic & Scoring Tool',
-        subtitle: 'Let judges enter an ID, URL, or input payload and watch your backend score, progress bar, and breakdown update live.',
+      messages: {
+        eyebrow: '',
+        title: 'Messages',
+        subtitle: 'Chat about an item. Only nicknames are shown.',
         showRefresh: false,
         secondaryText: '',
         secondaryView: ''
       },
       monitor: {
-        eyebrow: 'FEATURE 03 · LIVE MONITOR',
-        title: 'Active Jobs & Event Stream',
-        subtitle: 'Display background jobs, webhook logs, or live AI agent steps polling every 3 seconds.',
+        eyebrow: '',
+        title: 'My posts',
+        subtitle: 'Your posts and returned items.',
         showRefresh: false,
-        secondaryText: 'Run New Analysis',
-        secondaryView: 'analyzer'
+        secondaryText: '',
+        secondaryView: ''
       },
       settings: {
-        eyebrow: 'SYSTEM · CONFIGURATION',
-        title: 'Application Settings & Exports',
-        subtitle: 'Configure app branding, optional Supabase AI proxy, download reports, or reset demo state.',
+        eyebrow: '',
+        title: 'Settings',
+        subtitle: 'Choose your nickname.',
         showRefresh: false,
-        secondaryText: 'Back to Home',
-        secondaryView: 'home'
+        secondaryText: '',
+        secondaryView: ''
       }
     }[activeView];
 
@@ -638,6 +647,10 @@
      RENDERERS (Dashboard, Records, Sandbox, Analyzer, Monitor, Settings, Chat)
      ------------------------------------------------------------------------ */
   function renderDashboard() {
+    if (global.LFUI) {
+      global.LFUI.renderDashboard();
+      return;
+    }
     var metrics = global.AppEngine.getMetrics();
     var state = global.AppState.getState();
 
@@ -758,6 +771,10 @@
   }
 
   function renderRecords() {
+    if (global.LFUI) {
+      global.LFUI.renderBoard();
+      return;
+    }
     var state = global.AppState.getState();
     var filters = state.filters || {};
     var cfg = getConfig();
@@ -815,7 +832,7 @@
       topRow.appendChild(
         el(
           'span',
-          'px-2.5 py-0.5 rounded-full font-label text-[11px] uppercase ' + getStatusBadgeClass(rec.status),
+          'px-2.5 py-0.5 rounded-full font-label text-[13px] uppercase ' + getStatusBadgeClass(rec.status),
           rec.status
         )
       );
@@ -835,7 +852,7 @@
       body.appendChild(el('p', 'font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1', rec.summary));
       card.appendChild(body);
 
-      var footer = el('div', 'flex items-center justify-between gap-2 pt-2 text-[12px]');
+      var footer = el('div', 'flex items-center justify-between gap-2 pt-2 text-[14px]');
       footer.appendChild(
         el('span', 'font-label text-light-on-surface-variant dark:text-dark-on-surface-variant', rec.category + ' · ' + rec.owner)
       );
@@ -861,6 +878,10 @@
   }
 
   function renderMonitor() {
+    if (global.LFUI) {
+      global.LFUI.renderActivity();
+      return;
+    }
     var container = $('monitorActivityList');
     if (!container) return;
     var activity = global.AppState.getState().activity || [];
@@ -936,10 +957,10 @@
       if (scoresFallback) {
         scoresFallback.classList.remove('hidden');
         scoresFallback.textContent =
-          'Offline Chart Summary — ' +
-          chartData.recordScores.labels
+          'Open items by category — ' +
+          chartData.categoryCounts.labels
             .map(function (lbl, i) {
-              return lbl + ': ' + chartData.recordScores.scores[i] + '%';
+              return lbl + ': ' + chartData.categoryCounts.values[i];
             })
             .join(' | ');
       }
@@ -968,21 +989,13 @@
       charts.scores = new global.Chart(scoresCanvas.getContext('2d'), {
         type: 'bar',
         data: {
-          labels: chartData.recordScores.labels,
+          labels: chartData.categoryCounts.labels,
           datasets: [
             {
-              label: 'Confidence Score (%)',
-              data: chartData.recordScores.scores,
+              label: 'Open items',
+              data: chartData.categoryCounts.values,
               backgroundColor: 'rgba(155, 125, 245, 0.78)',
               borderColor: '#C8BFFF',
-              borderWidth: 1,
-              borderRadius: 8
-            },
-            {
-              label: 'Latency (ms)',
-              data: chartData.recordScores.latencies,
-              backgroundColor: 'rgba(196, 228, 61, 0.75)',
-              borderColor: '#C4E43D',
               borderWidth: 1,
               borderRadius: 8
             }
@@ -996,7 +1009,7 @@
           },
           scales: {
             x: { ticks: { color: textColor }, grid: { color: gridColor } },
-            y: { beginAtZero: true, ticks: { color: textColor }, grid: { color: gridColor } }
+            y: { beginAtZero: true, ticks: { color: textColor, precision: 0 }, grid: { color: gridColor } }
           }
         }
       });
@@ -1068,7 +1081,7 @@
           bubble.appendChild(
             el(
               'span',
-              'block mt-1 font-label text-[10px] uppercase tracking-wider text-light-primary dark:text-dark-primary',
+              'block mt-1 font-label text-[14px] uppercase tracking-wider text-light-primary dark:text-dark-primary',
               srcLabel
             )
           );
@@ -1115,50 +1128,10 @@
     }
   }
 
+  // The mascot is pinned to the bottom-right corner with CSS (see styles.css).
+  // Nothing moves it, so there is nothing to calculate here.
   function updateMascotPosition() {
     mascotState.rafPending = false;
-    var widget = $('ai-mascot-widget');
-    if (!widget) return;
-
-    var vw = global.innerWidth || 1280;
-    var vh = global.innerHeight || 800;
-    var rect = widget.getBoundingClientRect();
-    var widgetW = rect.width || 330;
-    var widgetH = rect.height || 92;
-
-    // On mobile or when chat drawer is open, dock safely bottom-right
-    if (vw < 768 || mascotState.drawerOpen) {
-      var dockX = Math.max(12, vw - widgetW - 18);
-      var dockY = Math.max(76, vh - widgetH - 18);
-      widget.style.transform = 'translate3d(' + Math.round(dockX) + 'px, ' + Math.round(dockY) + 'px, 0)';
-      return;
-    }
-
-    var target = mascotState.activeTargetEl;
-    if (!target || !target.isConnected || target.offsetParent === null) {
-      var fallbackX = Math.max(16, vw - widgetW - 24);
-      var fallbackY = Math.max(84, vh - widgetH - 24);
-      widget.style.transform = 'translate3d(' + Math.round(fallbackX) + 'px, ' + Math.round(fallbackY) + 'px, 0)';
-      return;
-    }
-
-    var hRect = target.getBoundingClientRect();
-    // Place mascot cleanly on the right rail without covering headings or header controls.
-    var desiredX = Math.min(vw - widgetW - 20, Math.max(hRect.right + 20, vw - widgetW - 32));
-    var desiredY = hRect.top + hRect.height / 2 - widgetH / 2;
-
-    // If the heading has right-aligned sibling controls (like #live-demo status badge + New Record button),
-    // nudge the mascot slightly below the heading row so it never covers interactive controls.
-    var headerRow = target.closest('.flex');
-    if (headerRow && headerRow.getBoundingClientRect().width > vw * 0.6 && hRect.right < vw * 0.65) {
-      desiredY = Math.max(desiredY, headerRow.getBoundingClientRect().bottom + 12);
-    }
-
-    var clampedX = Math.min(Math.max(16, desiredX), Math.max(16, vw - widgetW - 16));
-    var clampedY = Math.min(Math.max(92, desiredY), Math.max(92, vh - widgetH - 20));
-
-    widget.style.transform =
-      'translate3d(' + Math.round(clampedX) + 'px, ' + Math.round(clampedY) + 'px, 0)';
   }
 
   function scheduleMascotUpdate() {
@@ -1322,7 +1295,7 @@
       if (bentoBtn) {
         var mode = bentoBtn.getAttribute('data-bento-mode') === 'insights' ? 'insights' : 'overview';
         global.AppState.setState({ bentoMode: mode }, { type: 'bento-mode' });
-        showToast('info', mode === 'insights' ? 'AI Insights Active' : 'Overview Active', 'Bento telemetry updated.');
+        showToast('info', mode === 'insights' ? 'Community view' : 'Overview', 'Board health updated.');
         return;
       }
 
@@ -1364,32 +1337,27 @@
       if (cmdRow) {
         var cmdAction = cmdRow.getAttribute('data-cmd-action');
         closeModal('command-palette-modal');
-        if (cmdAction === 'load-demo') {
-          var sample = 'Evaluate onboarding funnel latency and generate 3 optimization steps.';
-          global.AppEngine.runSandbox(sample, 'fast');
-          navigate('home');
-          setTimeout(function () {
-            var target = $('live-demo');
-            if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-          }, 80);
-          showToast('success', 'Sandbox Executed', 'Demo payload processed.');
-        } else if (cmdAction === 'new-record') {
-          openModal('record-modal', null);
+        if (cmdAction === 'post-lost') {
+          openModal('record-modal', { type: 'lost' });
+        } else if (cmdAction === 'post-found') {
+          openModal('record-modal', { type: 'found' });
+        } else if (cmdAction === 'my-activity') {
+          navigate('monitor');
+        } else if (cmdAction === 'open-stats') {
+          navigate('metrics');
         } else if (cmdAction === 'ask-mascot') {
           toggleMascotDrawer(true);
-        } else if (cmdAction === 'export-summary') {
-          triggerReportDownload('json');
         } else if (cmdAction === 'export-csv') {
           triggerReportDownload('csv');
         } else if (cmdAction === 'open-settings') {
           navigate('settings');
         } else if (cmdAction === 'reset-all') {
           openConfirm(
-            'Reset Demo Data?',
-            'This restores the initial 6 seeded pipeline records and clears custom edits.',
+            'Reset demo data?',
+            'This restores the five seed listings and removes all other posts on this device.',
             function () {
               global.AppState.resetDemoData();
-              showToast('success', 'Demo Restored', 'Initial seeded workspace restored.');
+              showToast('success', 'Demo restored', 'The five seed listings are back.');
             }
           );
         }
@@ -1487,26 +1455,33 @@
           if (recordId) openModal('detail-modal', recordId);
           break;
         case 'edit-record':
-          if (recordId) openModal('record-modal', global.AppEngine.getById(recordId));
+          if (recordId) {
+            closeModal('detail-modal');
+            openModal('record-modal', global.AppEngine.getById(recordId));
+          }
           break;
         case 'delete-record': {
           var rec = global.AppEngine.getById(recordId);
           if (!rec) break;
           openConfirm(
-            'Delete Record?',
-            'Remove "' + rec.title + '" from the workspace? This action updates live metrics immediately.',
+            'Delete this post?',
+            'Remove "' + rec.title + '" from the board? This cannot be undone.',
             function () {
-              global.AppEngine.remove(rec.id);
-              showToast('warning', 'Record Deleted', rec.title + ' was removed.');
+              var res = global.AppEngine.remove(rec.id);
+              if (!res.ok) {
+                showToast('warning', 'Not removed', res.error);
+                return;
+              }
+              closeModal('detail-modal');
+              showToast('warning', 'Post removed', rec.title + ' was removed.');
             }
           );
           break;
         }
         case 'reset-filters':
           global.AppState.setState({
-            filters: { search: '', status: 'All', category: 'All', sortBy: 'updatedAt', sortDir: 'desc' }
+            filters: { search: '', type: 'All', category: 'All', sortBy: 'createdAt', sortDir: 'desc' }
           });
-          showToast('success', 'Filters Reset', 'Showing all workspace records.');
           break;
         case 'copy-output': {
           var out = $('demoOutput');
@@ -1547,52 +1522,6 @@
           showToast('info', 'Metrics Synced', 'Dashboard telemetry refreshed from AppEngine.');
           break;
         }
-        case 'simulate-event': {
-          var count = global.AppState.getState().records.length + 1;
-          global.AppEngine.create({
-            title: 'Live Stream Node #' + count,
-            category: 'Analytics',
-            status: count % 3 === 0 ? 'Flagged' : 'In Progress',
-            score: Number((88 + (count % 11)).toFixed(1)),
-            latencyMs: 22 + ((count * 9) % 45),
-            owner: 'Stream Worker',
-            summary: 'Simulated live telemetry event triggered from Feature 3 Monitor.'
-          });
-          showToast('success', 'Event Streamed', 'Created Live Stream Node #' + count);
-          break;
-        }
-        case 'toggle-auto-stream': {
-          var btn = $('autoStreamBtn');
-          var dot = $('autoStreamDot');
-          var lbl = $('autoStreamLabel');
-          if (autoStreamTimer) {
-            clearInterval(autoStreamTimer);
-            autoStreamTimer = null;
-            if (btn) btn.setAttribute('aria-pressed', 'false');
-            if (lbl) lbl.textContent = 'Auto-Stream (3s): Off';
-            if (dot) dot.className = 'w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline';
-            showToast('info', 'Auto-Stream Paused', 'Live 3-second polling stopped.');
-          } else {
-            if (btn) btn.setAttribute('aria-pressed', 'true');
-            if (lbl) lbl.textContent = 'Auto-Stream (3s): On';
-            if (dot) dot.className = 'w-2 h-2 rounded-full bg-lime-accent animate-pulse';
-            autoStreamTimer = setInterval(function () {
-              var recs = global.AppState.getState().records || [];
-              if (!recs.length) return;
-              var pick = recs[Math.floor(Math.random() * recs.length)];
-              var jitter = Math.max(8, pick.latencyMs + Math.floor(Math.random() * 7 - 3));
-              global.AppEngine.update(pick.id, { latencyMs: jitter });
-            }, 3000);
-            showToast('success', 'Auto-Stream Active', 'Polling live telemetry every 3 seconds.');
-          }
-          break;
-        }
-        case 'ask-from-sandbox': {
-          toggleMascotDrawer(true);
-          var sbInput = ($('demoInput') && $('demoInput').value.trim()) || 'Summarize current workspace';
-          sendChatPrompt('Analyze current metrics and this sandbox input: ' + sbInput.slice(0, 120));
-          break;
-        }
         case 'close-chat':
           toggleMascotDrawer(false);
           break;
@@ -1602,11 +1531,11 @@
           break;
         case 'confirm-reset-demo':
           openConfirm(
-            'Reset Demo Data?',
-            'Restore the original seeded demonstration records, analyzer baseline, and chat history?',
+            'Reset demo data?',
+            'This restores the five seed listings and removes all other posts on this device.',
             function () {
               global.AppState.resetDemoData();
-              showToast('success', 'Demo Reset Complete', 'All seeded demo data restored.');
+              showToast('success', 'Demo restored', 'The five seed listings are back.');
             }
           );
           break;
@@ -1697,37 +1626,7 @@
     if (recordForm) {
       recordForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        var id = $('recordFormId').value.trim();
-        var payload = {
-          title: $('recordFormTitle').value,
-          category: $('recordFormCategory').value,
-          status: $('recordFormStatus').value,
-          score: $('recordFormScore').value,
-          latencyMs: $('recordFormLatency').value,
-          owner: $('recordFormOwner').value,
-          summary: $('recordFormSummary').value,
-          tags: $('recordFormTags').value
-        };
-
-        var result = id
-          ? global.AppEngine.update(id, payload)
-          : global.AppEngine.create(payload);
-
-        if (!result.ok) {
-          var errEl = $('recordFormError');
-          if (errEl) {
-            errEl.textContent = result.error || 'Please verify form inputs.';
-            errEl.classList.remove('hidden');
-          }
-          return;
-        }
-
-        closeModal('record-modal');
-        showToast(
-          'success',
-          id ? 'Record Updated' : 'Record Created',
-          result.data.title + ' saved to workspace.'
-        );
+        if (global.LFUI) global.LFUI.submitPostForm();
       });
     }
 
@@ -1791,7 +1690,7 @@
 
     global.addEventListener('hashchange', function () {
       var hashView = (global.location.hash || '#home').replace('#', '');
-      var valid = ['home', 'metrics', 'analyzer', 'monitor', 'settings'];
+      var valid = ['home', 'metrics', 'messages', 'monitor', 'settings'];
       if (valid.indexOf(hashView) !== -1) {
         navigate(hashView, false);
       }
@@ -1802,11 +1701,12 @@
     if (!global.AppState || !global.AppEngine) return;
 
     var hashView = (global.location.hash || '').replace('#', '');
-    var valid = ['home', 'metrics', 'analyzer', 'monitor', 'settings'];
+    var valid = ['home', 'metrics', 'messages', 'monitor', 'settings'];
     if (valid.indexOf(hashView) !== -1) {
       global.AppState.setState({ activeView: hashView }, { type: 'init-route' });
     }
 
+    if (global.LFUI) global.LFUI.init();
     initStickyHeader();
     render();
     initBloomMotion();
@@ -1820,7 +1720,7 @@
       }
     });
 
-    showToast('success', 'Prototype Ready', 'Dark-first UI & offline-safe data engine loaded.');
+    // Quiet start: no toast on load.
   }
 
   global.AppUI = {
@@ -1833,7 +1733,8 @@
     openModal: openModal,
     closeModal: closeModal,
     navigate: navigate,
-    initMascot: initMascot
+    initMascot: initMascot,
+    openConfirm: openConfirm
   };
 
   if (document.readyState === 'loading') {

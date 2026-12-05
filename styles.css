@@ -234,10 +234,10 @@ body {
   transform: scaleX(1);
 }
 
-.bloom-nav-link.is-active {
-  text-decoration: underline;
-  text-underline-offset: 8px;
-  text-decoration-thickness: 2px;
+.bloom-nav-link.is-active,
+.bloom-nav-link.is-active:hover {
+  /* The animated ::after line is the only active marker (no second underline). */
+  text-decoration: none !important;
 }
 
 .header-fixed {
@@ -329,13 +329,11 @@ a:focus-visible {
    10. MASCOT (Title-Hopping Animated Cyber-Companion)
    -------------------------------------------------------------------------- */
 #ai-mascot-widget {
+  /* Pinned to the bottom-right corner. It never follows headings or scrolls. */
   position: fixed;
-  top: 0;
-  left: 0;
+  right: 16px;
+  bottom: 16px;
   z-index: 55;
-  transform: translate3d(calc(100vw - 380px), calc(100vh - 130px), 0);
-  transition: transform var(--duration-mascot) var(--ease-bloom);
-  will-change: transform;
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -356,7 +354,6 @@ a:focus-visible {
 
 #mascot-quote-bubble.is-updating {
   opacity: 0.35;
-  transform: translateY(4px) scale(0.97);
 }
 
 #mascot-chat-drawer {
@@ -366,8 +363,8 @@ a:focus-visible {
 }
 
 .mascot-float {
-  animation: mascotFloat 3.6s ease-in-out infinite;
-  will-change: transform;
+  /* Idle animation only (glow, blink, antenna). No up-and-down movement. */
+  animation: none;
 }
 
 .mascot-aura {
@@ -671,3 +668,63 @@ a:focus-visible {
 :where(.dark .dark\:bg-dark-surface-container) { background-color: var(--color-surface-container); }
 :where(.border) { border: 1px solid var(--color-border); }
 :where(.hidden:not([class*="sm:"]):not([class*="md:"]):not([class*="lg:"])) { display: none; }
+
+/* ReturnIt: keep the phone screen clear. The helper shows only its face on screens narrower than 1100px. */
+@media (max-width: 1099px) {
+  #mascot-quote-bubble { display: none; }
+}
+
+/* ReturnIt: messages layout (inbox + chat). One panel at a time on phones. */
+#lf-dm { height: min(700px, calc(100dvh - 190px)); min-height: 460px; }
+/* On the Messages page the chat gets the screen: no big banner above it. */
+body[data-view="messages"] #heroSubViewContent { display: none !important; }
+body[data-view="messages"] #ai-mascot-widget { display: none; }
+body[data-view="messages"] #lf-dm { height: calc(100dvh - 270px); min-height: 420px; max-height: 760px; }
+@media (max-width: 767px) {
+  body[data-view="messages"] #lf-topbar { display: none; }
+  body[data-view="messages"] #lf-dm { height: calc(100dvh - 190px); }
+}
+@media (max-width: 767px) {
+  #lf-dm[data-chat-open="true"] #lf-dm-list-col { display: none; }
+  #lf-dm[data-chat-open="false"] #lf-dm-pane { display: none; }
+}
+
+/* ReturnIt: one consistent look for dropdowns, dates and times (dark and light). */
+html select,
+html input[type="date"],
+html input[type="time"] {
+  min-height: 48px;
+  border-radius: 14px;
+  font-weight: 500;
+  color-scheme: light;
+}
+html.dark select,
+html.dark input[type="date"],
+html.dark input[type="time"] { color-scheme: dark; }
+html select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.75rem;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 20px 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+html.dark select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C8BFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+html select:focus,
+html input[type="date"]:focus,
+html input[type="time"]:focus { outline: 2px solid #9B7DF5; outline-offset: 1px; }
+html input[type="date"]::-webkit-calendar-picker-indicator,
+html input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  opacity: 0.9;
+}
+html.dark input[type="date"]::-webkit-calendar-picker-indicator,
+html.dark input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1) hue-rotate(180deg); }
+html.dark select option { background-color: #1c1b1f; color: #e6e1e5; }
+html select option { padding: 10px; }

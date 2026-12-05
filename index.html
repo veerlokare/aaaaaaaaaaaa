@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProjectName — Hackathon Starter Template</title>
-  <meta name="description" content="Modular dark-first Hackathon Starter with live metrics, diagnostic analyzer, stream monitor, and an offline-safe AI copilot.">
+  <title>ReturnIt — Virtual Lost &amp; Found for schools and colonies</title>
+  <meta name="description" content="ReturnIt is a privacy-first lost and found board. Post what you lost or found, get match suggestions, prove it is yours and hand it over. No phone numbers.">
 
   <!-- Fonts & Icons (Exactly matching Stitch export) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,14 +107,14 @@
             'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '500' }],
             'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '500' }],
             'headline-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '500' }],
-            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+            'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
             'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '500' }],
-            'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '500' }],
-            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '500' }],
-            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-            'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }]
+            'title-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '500' }],
+            'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '500' }],
+            'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-sm': ['15px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '500' }]
           },
           transitionDuration: {
             'state-change': '250ms',
@@ -145,7 +145,10 @@
   <!-- Modular Application Scripts (Exact Defer Order) -->
   <script defer src="./js/config.js"></script>
   <script defer src="./js/state.js"></script>
+  <script defer src="./js/match.js"></script>
   <script defer src="./js/engine.js"></script>
+  <script defer src="./js/photo.js"></script>
+  <script defer src="./js/lf-ui.js"></script>
   <script defer src="./js/ui.js"></script>
 </head>
 <body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased min-h-[1024px] transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -155,118 +158,95 @@
     <!-- SECTION 00: HERO FRAME (Exact Stitch Header & Hero / Sub-page Banner) -->
     <!-- ===================================================================== -->
     <div class="p-gutter-md lg:p-gutter-lg">
-      <section id="topBannerFrame" class="relative rounded-xl overflow-hidden min-h-[720px] flex flex-col justify-between hero-atmospheric-fallback">
-        <!-- Hero Landscape Backdrop (Shown on Home) -->
+      <section id="topBannerFrame" class="relative rounded-xl overflow-hidden min-h-[520px] flex flex-col justify-between hero-atmospheric-fallback">
+        <!-- Hero backdrop (Home only) -->
         <video id="heroBackdropImg" class="absolute inset-0 w-full h-full object-cover hero-bg-motion" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="./assets/videos/hero.mp4" type="video/mp4"></video>
         <div id="heroBackdropOverlay" class="absolute inset-0 bg-gradient-to-b from-light-primary/85 via-light-primary/70 to-light-on-surface/65 dark:from-dark-background/85 dark:via-light-primary/65 dark:to-dark-background/85"></div>
         <div id="heroGlowA" class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-lavender-glow/25 blur-3xl bloom-glow-a" aria-hidden="true"></div>
         <div id="heroGlowB" class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-lime-accent/15 blur-3xl bloom-glow-b" aria-hidden="true"></div>
 
-        <!-- Floating Header (Auto-cloned into smart scroll-up sticky bar) -->
-        <header id="siteHeader" class="relative z-20 max-w-[1360px] w-full mx-auto px-gutter-lg py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <!-- Header (cloned into the sticky bar on scroll) -->
+        <header id="siteHeader" class="relative z-20 max-w-[1360px] w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-md md:py-gutter-lg flex items-center justify-between gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
-            <button type="button" data-action="toggle-mobile-nav" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-on-primary/20">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            <button type="button" data-action="toggle-mobile-nav" aria-label="Open menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-on-primary/20">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
             </button>
-            <a href="#top" data-nav-view="home" data-brand-name class="font-brand text-brand-serif text-light-on-primary tracking-tight">
-              ProjectName
+            <a href="#home" data-nav-view="home" data-brand-name class="font-brand text-brand-serif text-light-on-primary tracking-tight">
+              ReturnIt
             </a>
           </div>
 
           <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg" id="primaryNav">
-            <a href="#home" data-nav-view="home" class="bloom-nav-link font-label text-label-lg text-light-on-primary underline underline-offset-8 decoration-2">Home</a>
-            <a href="#metrics" data-nav-view="metrics" class="bloom-nav-link font-label text-label-lg text-light-on-primary hover:text-light-on-primary/80 transition-colors duration-state-change">Feature 1</a>
-            <a href="#analyzer" data-nav-view="analyzer" class="bloom-nav-link font-label text-label-lg text-light-on-primary hover:text-light-on-primary/80 transition-colors duration-state-change">Feature 2</a>
-            <a href="#monitor" data-nav-view="monitor" class="bloom-nav-link font-label text-label-lg text-light-on-primary hover:text-light-on-primary/80 transition-colors duration-state-change">Feature 3</a>
+            <a href="#home" data-nav-view="home" class="bloom-nav-link font-label text-label-lg text-light-on-primary py-2">Board</a>
+            <a href="#messages" data-nav-view="messages" class="bloom-nav-link font-label text-label-lg text-light-on-primary hover:text-light-on-primary/80 transition-colors duration-state-change inline-flex items-center gap-1.5 py-2">Messages<span data-lf-badge="chat" class="hidden items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-lime-accent text-on-lime-accent font-label text-[14px] leading-none" aria-label="new updates">0</span></a>
+            <a href="#monitor" data-nav-view="monitor" class="bloom-nav-link font-label text-label-lg text-light-on-primary hover:text-light-on-primary/80 transition-colors duration-state-change inline-flex items-center gap-1.5 py-2">My posts<span data-lf-badge="posts" class="hidden items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-lime-accent text-on-lime-accent font-label text-[14px] leading-none" aria-label="new updates">0</span></a>
+            <a href="#metrics" data-nav-view="metrics" class="bloom-nav-link font-label text-label-lg text-light-on-primary hover:text-light-on-primary/80 transition-colors duration-state-change inline-flex items-center gap-1.5 py-2">Stats</a>
+            <a href="#settings" data-nav-view="settings" class="bloom-nav-link font-label text-label-lg text-light-on-primary hover:text-light-on-primary/80 transition-colors duration-state-change inline-flex items-center gap-1.5 py-2">Settings</a>
           </nav>
 
           <div class="flex items-center gap-gutter-sm">
-            <button type="button" data-cmd-trigger="1" data-action="open-cmd" aria-label="Open Quick Search Command Palette" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-surface/15 dark:bg-dark-surface-container/70 backdrop-blur-md text-light-on-primary border border-light-on-primary/25 hover:border-lime-accent/70 transition-all duration-state-change hover:scale-[1.03]">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
-              <span class="font-label text-label-sm">Quick Search</span>
-              <kbd class="px-1.5 py-0.5 rounded bg-light-on-primary/15 font-label text-[10px] leading-none">⌘K</kbd>
+            <button id="themeToggleBtn" type="button" data-action="toggle-theme" aria-label="Switch light or dark mode" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-on-primary/20 transition-transform duration-state-change ease-state-change hover:scale-105">
+              <span id="themeToggleIcon" data-theme-icon="1" class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
             </button>
 
-            <button type="button" data-export-trigger="1" data-action="export-json" class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-lime-accent text-on-lime-accent font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.03]">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">ios_share</span>
-              <span data-export-label="1">Export Report</span>
+            <button type="button" data-action="open-new-record" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center whitespace-nowrap min-h-[48px] bg-lime-accent text-on-lime-accent px-gutter-lg rounded-full font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.03]">
+              Post item
             </button>
-
-            <button id="themeToggleBtn" type="button" data-action="toggle-theme" aria-label="Toggle color theme" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-on-primary/20 transition-transform duration-state-change ease-state-change hover:scale-105">
-              <span id="themeToggleIcon" data-theme-icon="1" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
-            </button>
-
-            <a href="#live-demo" data-action="launch-sandbox" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-primary-container text-light-on-primary-container px-gutter-lg py-2.5 rounded-full border border-light-on-primary/20 transition-transform duration-state-change ease-state-change hover:scale-[1.03]">
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">Launch App</span>
-            </a>
           </div>
         </header>
 
-        <!-- Hero Centerpiece (Home View) -->
-        <div id="top" class="relative z-10 max-w-3xl mx-auto px-gutter-lg pt-10 pb-28 text-center flex flex-col items-center gap-gutter-lg">
-          <span data-bloom="fade" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
-            <span class="w-2 h-2 rounded-full bg-lime-accent" aria-hidden="true"></span>
-            <span id="heroTrackBadge">Hackathon 2026 · Track Name</span>
-          </span>
-          <h1 data-bloom="lines" data-mascot-title="hero" data-mascot-tip="Hi! Scroll down to explore features, or click me to ask AI anything!" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
-            Your bold one-line hackathon pitch goes here
+        <!-- Hero (Home) -->
+        <div id="top" class="relative z-10 max-w-3xl mx-auto px-gutter-md md:px-gutter-lg pt-6 pb-16 md:pb-20 text-center flex flex-col items-center gap-gutter-lg">
+          <h1 data-mascot-title="hero" data-mascot-tip="Hi! Lost or found something? Post it and I will look for matches." class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
+            Lost something at school? Let’s get it back.
           </h1>
-          <p data-bloom="fade-up" id="heroSubtitleText" class="font-body text-body-lg text-light-on-primary max-w-xl text-pretty">
-            Describe the problem you solve and the core magic of your prototype in two crisp sentences for judges and live testers.
+          <p id="heroSubtitleText" class="font-body text-body-lg text-light-on-primary max-w-xl text-pretty">
+            Post what you lost or found. We look for matches, and you chat safely in the app. No phone numbers.
           </p>
-          <div data-bloom="fade" class="pt-gutter-sm flex flex-wrap items-center justify-center gap-gutter-md">
-            <a href="#live-demo" data-action="launch-sandbox" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group inline-flex items-center gap-3 bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface pl-2 pr-6 py-2 rounded-full transition-transform duration-state-change ease-state-change hover:scale-[1.03]">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-lime-accent text-on-lime-accent transition-transform duration-state-change ease-state-change group-hover:rotate-45" aria-hidden="true">
-                <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-gutter-md w-full sm:w-auto">
+            <button type="button" data-action="open-new-record" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group inline-flex items-center justify-center gap-3 min-h-[56px] bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface pl-2 pr-7 py-2 rounded-full transition-transform duration-state-change ease-state-change hover:scale-[1.03]">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-lime-accent text-on-lime-accent transition-transform duration-state-change ease-state-change group-hover:rotate-45" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-lg">add</span>
               </span>
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">Try Interactive Demo</span>
-            </a>
-            <a href="#architecture" data-action="jump-architecture" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
-              <span>How It Works</span>
+              <span class="font-label text-title-md">Post an item</span>
+            </button>
+            <a href="#live-demo" data-action="launch-sandbox" class="inline-flex items-center justify-center min-h-[56px] px-7 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-title-md hover:bg-light-primary transition-colors duration-state-change">
+              Browse the board
             </a>
           </div>
+          <p id="lf-reunited" class="inline-flex items-center gap-2 text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">volunteer_activism</span>
+            <span><span id="lf-reunited-count">0</span> <span id="lf-reunited-label">items reunited</span></span>
+          </p>
         </div>
 
-        <div id="heroBottomSpacer" class="relative z-10 h-6"></div>
+        <div id="heroBottomSpacer" class="relative z-10 h-2"></div>
 
-        <!-- Feature Sub-View Atmospheric Header Banner (Matches Stitch Feature 1/2/3 exactly) -->
-        <div id="heroSubViewContent" class="hidden relative z-10 max-w-[1360px] w-full mx-auto px-gutter-lg pt-8 pb-16 flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
-          <div class="flex flex-col gap-gutter-sm">
-            <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-on-primary/15 text-light-on-primary font-label text-label-sm">
-              <span class="w-2 h-2 rounded-full bg-lime-accent" aria-hidden="true"></span>
-              <span id="subViewEyebrow">FEATURE 01 · LIVE METRICS</span>
-            </span>
-            <h1 id="subViewTitle" data-mascot-title="subview" data-mascot-tip="Inspecting live telemetry and interactive controls for this module." class="font-display text-display-lg-mobile md:text-headline-lg text-light-on-primary text-balance">
-              Real-Time Metrics &amp; Pool Capacity
-            </h1>
-            <p id="subViewSubtitle" class="font-body text-body-lg text-light-on-primary max-w-xl">
-              Swap these 3 cards with your hackathon's live counters, model usage stats, or dataset totals.
-            </p>
-          </div>
-          <div id="subViewActions" class="flex items-center gap-gutter-md flex-wrap">
-            <button type="button" id="btnRefreshMetrics" data-action="sync-metrics" class="inline-flex items-center gap-2 px-gutter-lg py-2.5 rounded-full bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.03]">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
-              <span>Sync Metrics</span>
-            </button>
-            <a href="#analyzer" id="subViewSecondaryLink" data-nav-view="analyzer" class="inline-flex items-center gap-2 px-gutter-lg py-2.5 rounded-full bg-light-on-primary/15 text-light-on-primary font-label text-label-lg hover:bg-light-on-primary/25 transition-colors duration-state-change">
-              <span>Open Feature 2</span>
-            </a>
-          </div>
+        <!-- Sub-page header (other views) -->
+        <div id="heroSubViewContent" class="hidden relative z-10 max-w-[1360px] w-full mx-auto px-gutter-md md:px-gutter-lg pt-4 pb-12 flex flex-col gap-gutter-sm">
+          <h1 id="subViewTitle" data-mascot-title="subview" data-mascot-tip="You can always go back to the board from the menu." class="font-display text-display-lg-mobile md:text-headline-lg text-light-on-primary text-balance">
+            My activity
+          </h1>
+          <p id="subViewSubtitle" class="font-body text-body-lg text-light-on-primary max-w-xl">
+            Your posts, claims and returns.
+          </p>
         </div>
       </section>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav-drawer" class="hidden md:hidden mx-gutter-md mb-gutter-md rounded-xl bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-2" aria-label="Mobile Navigation">
-      <a href="#home" data-nav-view="home" class="px-4 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">Home</a>
-      <a href="#metrics" data-nav-view="metrics" class="px-4 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">Feature 1</a>
-      <a href="#analyzer" data-nav-view="analyzer" class="px-4 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">Feature 2</a>
-      <a href="#monitor" data-nav-view="monitor" class="px-4 py-2.5 rounded-lg font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">Feature 3</a>
-      <div class="flex items-center gap-2 pt-1">
-        <button type="button" data-action="open-cmd" class="flex-1 px-4 py-2 rounded-lg bg-light-primary/10 dark:bg-dark-primary/15 text-left font-label text-label-sm text-light-primary dark:text-dark-primary">Quick Search (⌘K)</button>
-        <button type="button" data-action="export-json" class="px-4 py-2 rounded-lg bg-lime-accent text-on-lime-accent font-label text-label-sm">Export</button>
-      </div>
+    <!-- Mobile menu -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden mx-gutter-md mb-gutter-md rounded-xl bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-2" aria-label="Menu">
+      <a href="#home" data-nav-view="home" class="px-4 py-3.5 rounded-lg font-label text-title-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high inline-flex items-center gap-2">Board</a>
+      <a href="#messages" data-nav-view="messages" class="px-4 py-3.5 rounded-lg font-label text-title-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high inline-flex items-center gap-2">Messages<span data-lf-badge="chat" class="hidden items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-lime-accent text-on-lime-accent font-label text-[14px] leading-none" aria-label="new updates">0</span></a>
+            <a href="#monitor" data-nav-view="monitor" class="px-4 py-3.5 rounded-lg font-label text-title-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high inline-flex items-center gap-2">My posts<span data-lf-badge="posts" class="hidden items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-lime-accent text-on-lime-accent font-label text-[14px] leading-none" aria-label="new updates">0</span></a>
+      <a href="#metrics" data-nav-view="metrics" class="px-4 py-3.5 rounded-lg font-label text-title-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high inline-flex items-center gap-2">Stats</a>
+      <a href="#settings" data-nav-view="settings" class="px-4 py-3.5 rounded-lg font-label text-title-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high inline-flex items-center gap-2">Settings</a>
+      <a href="#architecture" data-action="jump-architecture" class="px-4 py-3.5 rounded-lg font-label text-title-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high inline-flex items-center gap-2">How it works</a>
+      <button type="button" data-action="open-new-record" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-lime-accent text-on-lime-accent font-label text-title-md hover:scale-[1.03] transition-transform mt-2">Post item</button>
     </div>
+
+    <!-- Student switcher (demo) and consent note are rendered here by js/lf-ui.js -->
+    <div id="lf-topbar" class="max-w-[1360px] w-full mx-auto px-gutter-md md:px-gutter-lg flex flex-col gap-gutter-sm empty:hidden"></div>
 
     <!-- ===================================================================== -->
     <!-- MAIN CONTENT VIEWS                                                    -->
@@ -274,665 +254,255 @@
     <main id="main-content" class="flex-1 flex flex-col">
 
     <!-- ===================================================================== -->
-    <!-- VIEW 01: HOME (Exact Stitch Starter Template)                         -->
+    <!-- VIEW 01: BOARD                                                     -->
     <!-- ===================================================================== -->
     <section id="view-home" class="view-panel flex-1">
 
-      <!-- SECTION 01: PROBLEM STATEMENT + TECH STACK MARQUEE -->
-      <section id="overview" class="py-section overflow-hidden">
-        <div class="max-w-[1360px] mx-auto px-gutter-lg">
-          <div data-bloom="fade" class="flex items-center justify-between gap-gutter-md mb-gutter-xl">
-            <div class="flex items-center gap-gutter-md">
-              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">01. Problem &amp; Stack</span>
-              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">(01-04)</span>
-            </div>
-            <a href="#live-demo" data-action="launch-sandbox" class="inline-flex items-center gap-2 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
-              <span>Jump to Sandbox</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-            </a>
+      <!-- THE BOARD -->
+      <section id="live-demo" class="py-10 md:py-14">
+        <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-mascot-title="sandbox" data-mascot-tip="Tap an item to see more. Is it yours? Tap This is mine." class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Lost &amp; found board</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap an item to see details. Is it yours? Tap <strong>This is mine</strong> to send a message.</p>
           </div>
 
-          <h2 data-bloom="lines" data-mascot-title="overview" data-mascot-tip="Check out the tech stack and core capabilities below." class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface max-w-3xl text-balance mb-12">
-            Built in 24 hours to turn complex workflows into instant, verifiable results.
-          </h2>
-        </div>
-
-        <!-- Dual-direction Marquee Tags -->
-        <div class="flex flex-col gap-gutter-md marquee-track" id="marqueeContainer">
-          <div class="flex w-max animate-marquee-left gap-gutter-md" id="marqueeRowA"></div>
-          <div class="flex w-max animate-marquee-right gap-gutter-md" id="marqueeRowB"></div>
-        </div>
-      </section>
-
-      <!-- SECTION 02: INTERACTIVE DEMO SANDBOX + LIVE METRICS -->
-      <section id="live-demo" class="py-section bg-light-surface-container-low dark:bg-dark-surface-container-low">
-        <div class="max-w-[1360px] mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
-            <div>
-              <div data-bloom="fade" class="flex items-center gap-gutter-md mb-gutter-sm">
-                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">02. Interactive Sandbox</span>
-                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">(02-04)</span>
-              </div>
-              <h2 data-bloom="lines" data-mascot-title="sandbox" data-mascot-tip="Try the Live Sandbox! Switch modes or run a test payload." class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Test the Live Engine</h2>
-            </div>
-
-            <div data-bloom="fade" class="inline-flex items-center gap-gutter-md bg-light-surface dark:bg-dark-surface-container px-gutter-lg py-3 rounded-full border border-light-outline-variant dark:border-dark-outline-variant">
-              <span class="w-2.5 h-2.5 rounded-full bg-lime-accent" aria-hidden="true"></span>
-              <span id="demoStatusBadge" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Engine Ready · Local Fallback</span>
-            </div>
-          </div>
-
-          <!-- 4-Column Metrics Strip (Exact Stitch Cards) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
-            <div data-bloom="fade-up" class="bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">AVG LATENCY (MS)</span>
-              <span data-bloom="counter" class="font-display text-headline-md text-light-primary dark:text-dark-primary tabular-nums" id="metricLatency">42</span>
-            </div>
-            <div data-bloom="fade-up" class="bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ACCURACY SCORE (%)</span>
-              <span data-bloom="counter" class="font-display text-headline-md text-success dark:text-dark-secondary tabular-nums" id="metricAccuracy">98</span>
-            </div>
-            <div data-bloom="fade-up" class="bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">REQUESTS HANDLED</span>
-              <span data-bloom="counter" class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" id="metricRequests">1,760</span>
-            </div>
-            <div data-bloom="fade-up" class="bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RUNTIME MODE</span>
-              <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" id="metricRuntimeMode">API + Fallback</span>
-            </div>
-          </div>
-
-          <!-- Bento Analytics & Mode-Toggle Section -->
-          <div id="analytics-bento" data-bloom="fade-up" class="flex flex-col gap-gutter-lg">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-              <div>
-                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">BENTO TELEMETRY</span>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mt-0.5">Performance &amp; Model Health</h3>
+          <div id="workspace-feed" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="relative flex-1 lg:max-w-xl flex items-center">
+                <span class="material-symbols-outlined absolute left-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+                <input id="feed-search" type="search" autocomplete="off" aria-label="Search items" placeholder="Search bottle, keys, calculator..." class="w-full min-h-[52px] rounded-full border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container pl-12 pr-4 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/30">
               </div>
 
-              <!-- Pill Toggle Switch (Overview vs AI Insights) -->
-              <div id="mode-toggle" role="tablist" aria-label="Analytics view mode" class="inline-flex items-center p-1 rounded-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant self-start sm:self-auto">
-                <button type="button" role="tab" aria-selected="true" data-bento-mode="overview" class="px-4 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-all duration-300">
-                  Overview
-                </button>
-                <button type="button" role="tab" aria-selected="false" data-bento-mode="insights" class="px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-all duration-300">
-                  AI Insights
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <div id="feed-filter-pills" class="flex flex-wrap items-center gap-2" role="group" aria-label="Show lost items, found items or all"></div>
+                <button type="button" data-action="open-new-record" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-lime-accent text-on-lime-accent font-label text-title-md hover:scale-[1.03] transition-transform">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  <span>Post item</span>
                 </button>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-              <!-- Bento Card 1 -->
-              <article class="bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-xl border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary/60 dark:hover:border-dark-primary/60 hover:-translate-y-1.5 transition-all duration-300 flex items-center justify-between gap-gutter-md">
-                <div class="flex flex-col gap-gutter-xs">
-                  <span id="bento-tag-1" class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-[11px] tabular-nums">LIVE · +14%</span>
-                  <h4 id="bento-title-1" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Pipeline Uptime</h4>
-                  <p id="bento-desc-1" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Zero-downtime edge routing</p>
-                </div>
-                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
-                  <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
-                    <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="6" fill="none" class="text-light-surface-container dark:text-dark-surface-container-high"></circle>
-                    <circle id="bento-ring-1" cx="40" cy="40" r="32" stroke="#D7FF54" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="201" stroke-dashoffset="12" class="bento-ring-circle"></circle>
-                  </svg>
-                  <span id="bento-pct-1" class="absolute font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">94%</span>
-                </div>
-              </article>
+            <div id="lf-category-chips" role="group" aria-label="Filter by category" class="flex flex-nowrap gap-2 overflow-x-auto pb-2 -mx-gutter-md px-gutter-md md:mx-0 md:px-0"></div>
+            <p id="lf-result-count" aria-live="polite" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
 
-              <!-- Bento Card 2 -->
-              <article class="bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-xl border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary/60 dark:hover:border-dark-primary/60 hover:-translate-y-1.5 transition-all duration-300 flex items-center justify-between gap-gutter-md">
-                <div class="flex flex-col gap-gutter-xs">
-                  <span id="bento-tag-2" class="self-start px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-[11px] tabular-nums">AVG · 42ms</span>
-                  <h4 id="bento-title-2" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Task Completion</h4>
-                  <p id="bento-desc-2" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Automated batch verification</p>
-                </div>
-                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
-                  <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
-                    <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="6" fill="none" class="text-light-surface-container dark:text-dark-surface-container-high"></circle>
-                    <circle id="bento-ring-2" cx="40" cy="40" r="32" stroke="#7D52F4" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="201" stroke-dashoffset="28" class="bento-ring-circle"></circle>
-                  </svg>
-                  <span id="bento-pct-2" class="absolute font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">86%</span>
-                </div>
-              </article>
+            <div id="feed-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-lg"></div>
 
-              <!-- Bento Card 3 -->
-              <article class="bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-xl border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary/60 dark:hover:border-dark-primary/60 hover:-translate-y-1.5 transition-all duration-300 flex items-center justify-between gap-gutter-md">
-                <div class="flex flex-col gap-gutter-xs">
-                  <span id="bento-tag-3" class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-[11px] tabular-nums">SYNC · 1.2k</span>
-                  <h4 id="bento-title-3" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Cache Efficiency</h4>
-                  <p id="bento-desc-3" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Instant local fallback hits</p>
-                </div>
-                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
-                  <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
-                    <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="6" fill="none" class="text-light-surface-container dark:text-dark-surface-container-high"></circle>
-                    <circle id="bento-ring-3" cx="40" cy="40" r="32" stroke="#A794FF" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="201" stroke-dashoffset="18" class="bento-ring-circle"></circle>
-                  </svg>
-                  <span id="bento-pct-3" class="absolute font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">91%</span>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <!-- 2-Column Interactive Input + Live Output Card (Exact Stitch Layout) -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            <article data-bloom="fade-up" class="lg:col-span-5 bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-xl border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-center justify-between">
-                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Input Parameters</h3>
-                  <span class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-sm">STEP 1</span>
-                </div>
-
-                <!-- Mode Selector Pills -->
-                <div class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Execution Mode">
-                  <button type="button" id="modeFastBtn" data-sandbox-mode="fast" class="px-gutter-md py-2.5 rounded-lg border-2 border-light-primary dark:border-dark-primary bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-lg text-light-on-surface dark:text-dark-on-surface transition-colors">
-                    Fast Mode
-                  </button>
-                  <button type="button" id="modeDeepBtn" data-sandbox-mode="deep" class="px-gutter-md py-2.5 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors">
-                    Deep Analysis
-                  </button>
-                </div>
-
-                <form id="demoForm" class="flex flex-col gap-gutter-md">
-                  <label class="flex flex-col gap-gutter-xs">
-                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Prompt / Payload Input</span>
-                    <textarea id="demoInput" rows="4" required placeholder="Paste sample text, JSON, or a query for your backend..." class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20">Analyze customer onboarding drop-off and recommend 3 automated fixes.</textarea>
-                  </label>
-
-                  <button type="submit" id="demoRunBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group self-start inline-flex items-center gap-3 bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant pl-2 pr-6 py-2 rounded-full transition-transform duration-state-change ease-state-change hover:scale-[1.03]">
-                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-lime-accent text-on-lime-accent transition-transform duration-state-change ease-state-change group-hover:rotate-45" aria-hidden="true">
-                      <span class="material-symbols-outlined text-title-md">play_arrow</span>
-                    </span>
-                    <span class="font-label text-label-lg">Run Prototype</span>
-                  </button>
-                </form>
-              </div>
-            </article>
-
-            <article data-bloom="fade-up" class="lg:col-span-7 bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-xl border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-lg">
-              <div class="flex items-center justify-between gap-gutter-md flex-wrap">
-                <div>
-                  <span id="outputMeta" class="font-label text-label-sm text-light-primary dark:text-dark-primary">LIVE RESPONSE · FAST MODE</span>
-                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Structured Output</h3>
-                </div>
-                <span id="outputBadge" class="px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums">200 OK · 38ms</span>
-              </div>
-
-              <pre id="demoOutput" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg font-body text-body-md text-light-on-surface dark:text-dark-on-surface whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
-
-              <div class="flex items-center justify-between gap-gutter-md flex-wrap">
-                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tip: Replace <code class="px-1.5 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high">/api/predict</code> or wire Supabase Proxy in Settings.</span>
-                <button type="button" id="copyOutputBtn" data-action="copy-output" class="inline-flex items-center gap-2 px-gutter-md py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
-                  <span id="copyOutputLabel">Copy JSON</span>
-                </button>
-              </div>
-            </article>
-          </div>
-
-          <!-- Interactive Filter Bar & Animated Feed (Exact Stitch Bar + Integrated CRUD/Sort) -->
-          <div id="workspace-feed" data-bloom="fade-up" class="flex flex-col gap-gutter-lg pt-gutter-md">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant">
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm flex-1">
-                <div class="relative flex-1 max-w-md flex items-center">
-                  <span class="material-symbols-outlined absolute left-3.5 text-light-outline dark:text-dark-outline" aria-hidden="true">search</span>
-                  <input id="feed-search" type="text" autocomplete="off" placeholder="Filter tasks, endpoints, or events..." class="w-full rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest pl-10 pr-4 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20">
-                </div>
-
-                <select id="feed-sort-select" aria-label="Sort workspace items" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-2 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                  <option value="updatedAt:desc">Recent</option>
-                  <option value="score:desc">Top Score</option>
-                  <option value="latencyMs:asc">Fastest</option>
-                  <option value="title:asc">A–Z</option>
-                </select>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2">
-                <div id="feed-filter-pills" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter feed by status"></div>
-                <button type="button" data-action="open-new-record" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-lime-accent text-on-lime-accent font-label text-label-sm transition-transform duration-200 hover:scale-[1.03]">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
-                  <span>New</span>
-                </button>
-              </div>
-            </div>
-
-            <div id="feed-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg"></div>
-
-            <!-- Hidden Empty-State Card (Exact Stitch Empty State) -->
-            <div id="empty-state-card" class="hidden bg-light-surface dark:bg-dark-surface-container rounded-xl p-10 border border-light-outline-variant dark:border-dark-outline-variant text-center flex flex-col items-center gap-gutter-md">
-              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">
-                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">filter_alt_off</span>
+            <div id="empty-state-card" class="hidden bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-10 text-center flex flex-col items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search_off</span>
               </span>
-              <h4 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">No matching workspace items</h4>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Try clearing your search query or switching back to all categories.</p>
-              <button type="button" id="feed-reset-btn" data-action="reset-filters" class="px-gutter-lg py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:scale-[1.03] transition-transform">
-                Reset Filters
-              </button>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">No items match</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Try removing a filter, or post what you lost.</p>
+              <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+                <button type="button" id="feed-reset-btn" data-action="reset-filters" class="min-h-[48px] px-gutter-lg rounded-full border border-light-outline dark:border-dark-outline font-label text-label-lg hover:border-light-primary transition-colors">Show everything</button>
+                <button type="button" data-action="open-new-record" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-lime-accent text-on-lime-accent font-label text-title-md hover:scale-[1.03] transition-transform">Post item</button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 03: ACCENT CALLOUT BANNER (Exact Stitch Callout) -->
-      <section class="max-w-[1360px] w-full mx-auto px-gutter-lg py-section">
-        <div data-bloom="grow" class="relative overflow-hidden rounded-xl bg-gradient-to-br from-lavender-glow via-light-primary-container to-lavender-soft dark:from-dark-primary-container dark:via-light-primary dark:to-dark-surface-container-highest px-gutter-xl py-24 text-center flex flex-col items-center gap-gutter-xl">
-          <div class="pointer-events-none absolute -top-16 -right-16 w-72 h-72 rounded-full bg-light-on-primary/15 blur-3xl bloom-glow-a" aria-hidden="true"></div>
-          <h2 data-bloom="lines" data-mascot-title="callout" data-mascot-tip="Ship faster on demo day with instant JSON and CSV exports." class="relative z-10 font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary max-w-2xl text-balance">
-            Ship faster on demo day. One cohesive system from pitch to live prototype.
-          </h2>
-          <a href="#live-demo" data-action="launch-sandbox" data-bloom="fade" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="relative z-10 group inline-flex items-center gap-3 bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface pl-2 pr-6 py-2 rounded-full transition-transform duration-state-change ease-state-change hover:scale-[1.03]">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-lime-accent text-on-lime-accent transition-transform duration-state-change ease-state-change group-hover:rotate-45" aria-hidden="true">
-              <span class="material-symbols-outlined text-title-md">arrow_forward</span>
-            </span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Live Sandbox</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- SECTION 04: ARCHITECTURE / HOW IT WORKS + VISUAL CARD (Exact Stitch Section 04) -->
-      <section id="architecture" class="max-w-[1360px] w-full mx-auto px-gutter-lg py-section">
-        <div data-bloom="fade" class="flex items-center justify-between gap-gutter-md mb-gutter-xl">
-          <div class="flex items-center gap-gutter-md">
-            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">03. Architecture</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">(03-04)</span>
-          </div>
-          <a href="#team" class="inline-flex items-center gap-2 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
-            <span>Meet the Team</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-          </a>
-        </div>
-
-        <h2 data-bloom="lines" data-mascot-title="architecture" data-mascot-tip="Here is how the 4-step pipeline turns input into results." class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface max-w-2xl text-balance mb-12">
-          How the pipeline works
-        </h2>
+      <!-- HOW IT WORKS + SAFETY -->
+      <section id="architecture" class="max-w-[1360px] w-full mx-auto px-gutter-md md:px-gutter-lg py-10 md:py-14">
+        <h2 data-mascot-title="architecture" data-mascot-tip="Post, find, prove, get it back. Four steps." class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-xl">How it works</h2>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-          <div class="lg:col-span-7 flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-y border-light-outline-variant dark:border-dark-outline-variant">
-            <div data-bloom="fade-up" class="py-gutter-lg flex items-start gap-gutter-lg">
-              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums pt-1">01</span>
-              <div>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Ingest &amp; Validate Input</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Accepts user prompts, files, or webhook events with instant client-side schema checks.</p>
-              </div>
+          <ol class="lg:col-span-7 flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-y border-light-outline-variant dark:border-dark-outline-variant">
+          <li class="py-gutter-lg flex items-start gap-gutter-lg">
+            <span class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-title-md tabular-nums" aria-hidden="true">1</span>
+            <div>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Post it</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Tell us what you lost or found, where and when.</p>
             </div>
-            <div data-bloom="fade-up" class="py-gutter-lg flex items-start gap-gutter-lg">
-              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums pt-1">02</span>
-              <div>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Core Processing Layer</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Routes requests to your model, smart contract, or microservice with automatic retries.</p>
-              </div>
+          </li>
+          <li class="py-gutter-lg flex items-start gap-gutter-lg">
+            <span class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-title-md tabular-nums" aria-hidden="true">2</span>
+            <div>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">We find matches</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">We show items that look like yours, and why.</p>
             </div>
-            <div data-bloom="fade-up" class="py-gutter-lg flex items-start gap-gutter-lg">
-              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums pt-1">03</span>
-              <div>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Real-Time Telemetry</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Streams structured JSON results and latency metrics back into the interactive UI.</p>
-              </div>
+          </li>
+          <li class="py-gutter-lg flex items-start gap-gutter-lg">
+            <span class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-title-md tabular-nums" aria-hidden="true">3</span>
+            <div>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Chat safely</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Send a message inside the app. Only nicknames are shown.</p>
             </div>
-            <div data-bloom="fade-up" class="py-gutter-lg flex items-start gap-gutter-lg">
-              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums pt-1">04</span>
-              <div>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Export &amp; Share</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">One-click JSON copy, shareable links, and responsive layout for live judge Q&amp;A.</p>
-              </div>
+          </li>
+          <li class="py-gutter-lg flex items-start gap-gutter-lg">
+            <span class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-title-md tabular-nums" aria-hidden="true">4</span>
+            <div>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Hand it over</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Meet at the school office, then tap Mark returned.</p>
             </div>
-          </div>
+          </li>
+          </ol>
 
-          <div class="lg:col-span-5 grid grid-cols-1 gap-gutter-lg">
-            <article data-bloom="fade-up" class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
-              <div class="overflow-hidden">
-                <img id="modularCardImg" data-bloom="image" src="./assets/images/modular-card.png" alt="Animated Built for What's Next graphic" class="w-full h-56 object-cover">
-              </div>
-              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Modular by design</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Swap the hero image, update the 4 steps, and plug in your API route—zero build step required.</p>
-                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Single-file HTML + Tailwind CSS</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 05: TEAM & LINKS (Exact Stitch Section 05) -->
-      <section id="team" class="max-w-[1360px] w-full mx-auto px-gutter-lg pb-section">
-        <div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-lavender-mist via-light-surface-container-highest to-lavender-soft/40 dark:from-dark-surface-container dark:via-dark-surface-container-high dark:to-dark-primary-container/30 p-gutter-xl md:p-16 border border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
-            <span data-bloom="fade" class="font-label text-label-sm text-light-primary dark:text-dark-primary">04. TEAM &amp; REPO</span>
-            <h2 data-bloom="lines" data-mascot-title="team" data-mascot-tip="Ready to pitch? Add your GitHub repo and team roles here!" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-              Built for Hackathon 2026
-            </h2>
-            <p data-bloom="fade-up" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              Add your GitHub repository, pitch deck, and team member roles here before submission.
-            </p>
-          </div>
-
-          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
-            <a data-bloom="fade-up" href="#live-demo" data-action="launch-sandbox" class="bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:border-light-primary dark:hover:border-dark-primary transition-all duration-state-change hover:-translate-y-0.5">
-              <div>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">GitHub Repository</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Source code, README &amp; setup instructions</p>
-              </div>
-              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">arrow_forward</span>
-            </a>
-
-            <a data-bloom="fade-up" href="#metrics" data-nav-view="metrics" class="bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:border-light-primary dark:hover:border-dark-primary transition-all duration-state-change hover:-translate-y-0.5">
-              <div>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Pitch Deck &amp; Architecture</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">3-minute demo script, live metrics &amp; system charts</p>
-              </div>
-              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">arrow_forward</span>
-            </a>
-
-            <a data-bloom="fade-up" href="#settings" data-nav-view="settings" class="bg-light-surface dark:bg-dark-surface-container rounded-xl p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:border-light-primary dark:hover:border-dark-primary transition-all duration-state-change hover:-translate-y-0.5">
-              <div>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Team Builders &amp; Settings</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Frontend · Backend · AI Proxy &amp; Demo Controls</p>
-              </div>
-              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">arrow_forward</span>
-            </a>
-          </div>
+          <aside class="lg:col-span-5 bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md" aria-label="Safety">
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Stay safe</h3>
+            <ul class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface flex flex-col gap-3">
+              <li class="flex items-start gap-3"><span class="material-symbols-outlined text-success dark:text-dark-secondary" aria-hidden="true">block</span><span>Never share your phone number or email.</span></li>
+              <li class="flex items-start gap-3"><span class="material-symbols-outlined text-success dark:text-dark-secondary" aria-hidden="true">school</span><span>Hand over at the school office or with a teacher.</span></li>
+              <li class="flex items-start gap-3"><span class="material-symbols-outlined text-success dark:text-dark-secondary" aria-hidden="true">family_restroom</span><span>Ask a parent or teacher before you use the app.</span></li>
+            </ul>
+          </aside>
         </div>
       </section>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 02: FEATURE 1 — LIVE METRICS (Exact Stitch Feature 1 + Charts)   -->
+    <!-- VIEW: STATS                                                           -->
     <!-- ===================================================================== -->
-    <section id="view-metrics" class="view-panel hidden flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-12 flex flex-col gap-gutter-xl">
-      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-        <span id="syncStatusText" class="font-label text-label-sm text-light-primary dark:text-dark-primary">FEATURE 01 · LIVE METRICS</span>
-        <div class="flex items-center gap-2">
-          <button type="button" data-action="export-json" class="px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-light-primary">Export JSON</button>
-          <button type="button" data-action="export-csv" class="px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-light-primary">Export CSV</button>
-        </div>
-      </div>
-
-      <!-- 3-Card Metrics Grid (Exact Stitch Feature 1) -->
+    <section id="view-metrics" class="view-panel hidden flex-1 max-w-[1360px] w-full mx-auto px-gutter-md md:px-gutter-lg py-10 flex flex-col gap-gutter-xl">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-        <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-          <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">METRIC A · PRIMARY</span>
-            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">bolt</span>
-          </div>
-          <div>
-            <p class="font-display text-display-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary tabular-nums" id="metricAVal">6</p>
-            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Active Processed Events</p>
-          </div>
-          <a href="#analyzer" data-nav-view="analyzer" class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
-            <span>Inspect in Feature 2</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-          </a>
+        <article class="bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 class="font-label text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Open items</h2>
+          <p class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary tabular-nums" id="metricAVal">0</p>
+          <p id="lf-open-split" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Lost and found on the board</p>
         </article>
-
-        <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-          <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">METRIC B · ACCURACY</span>
-            <span class="material-symbols-outlined text-success dark:text-dark-secondary" aria-hidden="true">verified</span>
-          </div>
-          <div>
-            <p class="font-display text-display-lg-mobile md:text-headline-lg text-success dark:text-dark-secondary tabular-nums" id="metricBVal">92</p>
-            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Benchmark Precision (%)</p>
-          </div>
-          <a href="#monitor" data-nav-view="monitor" class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
-            <span>View Live Monitor</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-          </a>
+        <article class="bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 class="font-label text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Returned</h2>
+          <p class="font-display text-headline-lg-mobile md:text-headline-lg text-success dark:text-dark-secondary tabular-nums" id="metricBVal">0</p>
+          <p id="lf-returned-pct" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Items back with their owners</p>
         </article>
-
-        <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-          <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">TOTAL THROUGHPUT</span>
-            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">database</span>
-          </div>
-          <div>
-            <p class="font-display text-display-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" id="metricCVal">1,760</p>
-            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Combined Network Requests</p>
-          </div>
-          <a href="#live-demo" data-action="launch-sandbox" class="group self-start inline-flex items-center gap-3 bg-light-surface dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant pl-2 pr-5 py-2 rounded-full transition-transform duration-state-change ease-state-change hover:scale-[1.03]">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-lime-accent text-on-lime-accent transition-transform duration-state-change ease-state-change group-hover:rotate-45" aria-hidden="true">
-              <span class="material-symbols-outlined text-title-md">arrow_forward</span>
-            </span>
-            <span class="font-label text-label-lg">Open Sandbox</span>
-          </a>
+        <article class="bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 class="font-label text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Waiting claims</h2>
+          <p class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" id="metricCVal">0</p>
+          <p id="lf-avg-hours" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Claims that need a question, answer or decision</p>
         </article>
       </div>
 
-      <!-- Chart.js Analytics Row -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
-        <article class="lg:col-span-7 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
-          <div>
-            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">PERFORMANCE CHART</span>
-            <h2 data-mascot-title="metrics-chart" data-mascot-tip="Live Chart.js graphs react automatically to workspace CRUD updates." class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Confidence Score &amp; Latency by Record</h2>
-          </div>
+        <article class="lg:col-span-7 bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 data-mascot-title="metrics-chart" data-mascot-tip="See which things go missing most often." class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">What goes missing most</h2>
           <div class="chart-canvas-wrap">
-            <canvas id="scoresChartCanvas" aria-label="Record scores and latency bar chart"></canvas>
+            <canvas id="scoresChartCanvas" role="img" aria-label="Open items by category bar chart"></canvas>
             <div id="scoresChartFallback" class="hidden text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-lowest"></div>
           </div>
         </article>
 
-        <article class="lg:col-span-5 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
-          <div>
-            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">DISTRIBUTION</span>
-            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Status Breakdown</h3>
-          </div>
+        <article class="lg:col-span-5 bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Where items are now</h2>
           <div class="chart-canvas-wrap">
-            <canvas id="statusChartCanvas" aria-label="Status distribution doughnut chart"></canvas>
+            <canvas id="statusChartCanvas" role="img" aria-label="Open, in conversation and returned items doughnut chart"></canvas>
             <div id="statusChartFallback" class="hidden text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-lowest"></div>
           </div>
         </article>
       </div>
+
+      <article class="bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Top helpers</h2>
+        <div data-lf-leaderboard class="flex flex-col gap-2"></div>
+      </article>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 03: FEATURE 2 — ANALYZER TOOL (Exact Stitch Feature 2)           -->
+    <!-- VIEW: MESSAGES (inbox + chat, only nicknames are shown)               -->
     <!-- ===================================================================== -->
-    <section id="view-analyzer" class="view-panel hidden flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-      <section class="lg:col-span-5 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
-        <div class="flex flex-col gap-gutter-sm">
-          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">1. Select Analysis Preset</span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-            <button type="button" id="btnPresetA" data-analyzer-preset="fast" class="text-left p-gutter-md rounded-lg border-2 border-light-primary dark:border-dark-primary bg-light-surface-container dark:bg-dark-surface-container transition-colors duration-state-change">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Preset A</span>
-                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">FAST</span>
-              </div>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Quick heuristic pass for live stage demos.</p>
-            </button>
-
-            <button type="button" id="btnPresetB" data-analyzer-preset="deep" class="text-left p-gutter-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface transition-colors duration-state-change">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Preset B</span>
-                <span class="font-label text-label-sm text-success dark:text-dark-secondary">DEEP</span>
-              </div>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Full multi-step model evaluation.</p>
-            </button>
+    <section id="view-messages" class="view-panel hidden flex-1 max-w-[1360px] w-full mx-auto px-gutter-md md:px-gutter-lg py-6 md:py-10">
+      <div id="lf-dm" data-chat-open="false" class="bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden grid grid-cols-1 md:grid-cols-[340px_minmax(0,1fr)]">
+        <aside id="lf-dm-list-col" class="flex flex-col min-h-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant" aria-label="Your chats">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <h2 data-mascot-title="messages" data-mascot-tip="Your chats are here. Only nicknames are shown." class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Chats</h2>
           </div>
-        </div>
+          <div id="lf-conv-list" class="flex-1 overflow-y-auto" role="list"></div>
+        </aside>
 
-        <form id="analyzerForm" class="flex flex-col gap-gutter-lg">
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">2. Target Identifier or Query</span>
-            <input id="analyzerInput" type="text" value="https://github.com/team/hackathon-2026" required autocomplete="off" placeholder="Enter URL, ID, or query..." class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20">
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Posts to /api/analyze with automatic fallback</span>
-          </label>
-
-          <button id="btnRunAnalysis" type="submit" class="group self-start inline-flex items-center gap-3 bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant pl-2 pr-6 py-2 rounded-full transition-transform duration-state-change ease-state-change hover:scale-[1.03]">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-lime-accent text-on-lime-accent transition-transform duration-state-change ease-state-change group-hover:rotate-45" aria-hidden="true">
-              <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+        <section id="lf-dm-pane" class="flex flex-col min-h-0 min-w-0" aria-label="Conversation">
+          <div id="lf-chat-empty" class="flex-1 flex flex-col items-center justify-center gap-gutter-md p-gutter-xl text-center">
+            <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
             </span>
-            <span class="font-label text-label-lg">Run Analysis</span>
-          </button>
-        </form>
-      </section>
+            <p class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Pick a chat</p>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xs">Choose a chat on the left, or tap <strong>This is mine</strong> on the board to start one.</p>
+          </div>
 
-      <section id="resultsContainer" class="lg:col-span-7 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
-        <div class="flex items-center justify-between gap-gutter-md flex-wrap">
-          <div>
-            <span id="auditMeta" class="font-label text-label-sm text-light-primary dark:text-dark-primary">ANALYSIS READY · PRESET A</span>
-            <h2 id="targetTitle" data-mascot-title="analyzer-results" data-mascot-tip="Switch between Fast and Deep presets to show live scoring differences!" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Sample Evaluation Target</h2>
-            <p id="targetSub" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Target: hackathon-2026 · 3 checks passed</p>
-          </div>
-          <span id="scoreBadge" class="px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums">OPTIMAL (94.2%)</span>
-        </div>
+          <div id="lf-chat-box" class="hidden flex-1 flex flex-col min-h-0">
+            <header class="px-gutter-md py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-3 min-w-0">
+                <button type="button" data-lf-action="chat-back" aria-label="Back to chats" class="md:hidden inline-flex items-center justify-center w-12 h-12 shrink-0 rounded-full border border-light-outline dark:border-dark-outline">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                </button>
+                <span id="lf-chat-avatar" class="inline-flex items-center justify-center w-12 h-12 shrink-0 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-title-md" aria-hidden="true"></span>
+                <div class="min-w-0">
+                  <h3 id="lf-chat-name" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface truncate"></h3>
+                  <p id="lf-chat-item" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate"></p>
+                </div>
+              </div>
+              <div id="lf-chat-actions" class="flex flex-wrap items-center gap-2"></div>
+            </header>
 
-        <div class="flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between font-label text-label-sm">
-            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Composite Confidence Score</span>
-            <span id="scorePctText" class="text-light-primary dark:text-dark-primary tabular-nums">94.2%</span>
-          </div>
-          <div class="w-full h-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container-highest overflow-hidden">
-            <div id="scoreBar" class="h-full rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-surface-enter ease-surface-enter" style="width: 94.2%;"></div>
-          </div>
-        </div>
+            <div id="lf-msg-list" class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-md flex flex-col gap-2" aria-live="polite"></div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-          <div class="bg-light-surface-container dark:bg-dark-surface-container-high rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Passed Checks</span>
-            <span id="passedVal" class="font-headline text-title-lg text-success dark:text-dark-secondary tabular-nums">18</span>
+            <form id="lf-composer" class="border-t border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-2" novalidate>
+              <p id="lf-composer-error" role="alert" class="hidden font-label text-label-lg text-light-error dark:text-dark-error"></p>
+              <div class="flex items-end gap-2">
+                <textarea id="lf-composer-input" rows="1" maxlength="500" aria-label="Message" placeholder="Type a message" class="flex-1 min-h-[52px] max-h-32 rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-4 py-3 font-body text-body-md resize-none"></textarea>
+                <button type="submit" id="lf-send" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-lime-accent text-on-lime-accent font-label text-title-md hover:scale-[1.03] transition-transform shrink-0 px-6">Send</button>
+              </div>
+              <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Only your nickname is shown. Never share a phone number or email.</p>
+            </form>
           </div>
-          <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Warnings</span>
-            <span id="warnVal" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">1</span>
-          </div>
-          <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Latency (ms)</span>
-            <span id="latVal" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">42</span>
-          </div>
-        </div>
-
-        <div id="analyzerBreakdownList" class="flex flex-col gap-2"></div>
-
-        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-          <a href="#monitor" data-nav-view="monitor" class="inline-flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-2.5 rounded-full font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.03]">Open Live Monitor</a>
-          <a href="#metrics" data-nav-view="metrics" class="inline-flex items-center justify-center bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary px-gutter-lg py-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.03]">View Live Metrics</a>
-        </div>
-      </section>
+        </section>
+      </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 04: FEATURE 3 — LIVE MONITOR (Exact Stitch Feature 3)            -->
+    <!-- VIEW: MY ACTIVITY                                                     -->
     <!-- ===================================================================== -->
-    <section id="view-monitor" class="view-panel hidden flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-12 flex flex-col gap-gutter-lg">
-      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-        <div>
-          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">REAL-TIME STREAM</span>
-          <h2 data-mascot-title="monitor-stream" data-mascot-tip="Every CRUD action, sandbox run, and diagnostic audit streams directly into this monitor!" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">
-            Active Jobs &amp; Event Stream
-          </h2>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" id="autoStreamBtn" data-action="toggle-auto-stream" aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-light-primary">
-            <span class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline" id="autoStreamDot" aria-hidden="true"></span>
-            <span id="autoStreamLabel">Auto-Stream (3s): Off</span>
-          </button>
-          <button type="button" data-action="simulate-event" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:scale-[1.03] transition-transform">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
-            <span>Simulate Live Event</span>
-          </button>
-        </div>
-      </div>
-
+    <section id="view-monitor" class="view-panel hidden flex-1 max-w-[1360px] w-full mx-auto px-gutter-md md:px-gutter-lg py-10 flex flex-col gap-gutter-lg">
+      <div id="lf-activity-tabs" role="tablist" aria-label="Activity tabs" class="inline-flex self-start items-center p-1 rounded-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant max-w-full overflow-x-auto"></div>
       <section id="monitorActivityList" class="flex flex-col gap-3"></section>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 05: SETTINGS, AI CONFIGURATION & DEMO CONTROLS                   -->
+    <!-- VIEW: SETTINGS                                                        -->
     <!-- ===================================================================== -->
-    <section id="view-settings" class="view-panel hidden flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-      <section class="lg:col-span-7 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+    <section id="view-settings" class="view-panel hidden flex-1 max-w-3xl w-full mx-auto px-gutter-md md:px-gutter-lg py-10 flex flex-col gap-gutter-lg">
+      <article class="bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
         <div>
-          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">RUNTIME CONFIGURATION</span>
-          <h2 data-mascot-title="settings" data-mascot-tip="Configure AI providers or reset demo data cleanly before judging!" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">
-            Application &amp; AI Settings
-          </h2>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
-            Core features run 100% locally. Optionally connect your public Supabase URL &amp; anon key to route AI queries through the Edge Proxy.
-          </p>
+          <h2 data-mascot-title="settings" data-mascot-tip="Pick a nickname. Never use your real name or a phone number." class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Your nickname</h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">This is the only name other students see. Do not use your real name.</p>
         </div>
 
-        <form id="settingsForm" class="flex flex-col gap-gutter-md">
+        <form id="lf-profile-form" class="flex flex-col gap-gutter-md" novalidate>
           <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-lg">Application Name</span>
-            <input id="settingAppName" type="text" required class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md">
+            <span class="font-label text-label-lg">Nickname</span>
+            <input id="lf-nickname" type="text" maxlength="20" autocomplete="off" aria-describedby="lf-nickname-error" class="w-full min-h-[52px] rounded-md border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-md py-3 font-body text-body-md">
+            <span id="lf-nickname-error" role="alert" class="hidden text-label-lg text-light-error dark:text-dark-error"></span>
           </label>
-
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-lg">AI Assistant Provider</span>
-            <select id="settingAiProvider" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md">
-              <option value="local">Local Assistant (Offline-Safe Deterministic)</option>
-              <option value="groq">Groq (via Supabase ai-proxy)</option>
-              <option value="gemini">Google Gemini (via Supabase ai-proxy)</option>
-            </select>
+          <label class="inline-flex items-center gap-3 font-body text-body-lg min-h-[44px]">
+            <input id="lf-showOnBoard" type="checkbox" class="w-6 h-6 rounded border-light-outline">
+            <span>Show my nickname on the Top helpers list</span>
           </label>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm">Public Supabase URL (Optional)</span>
-              <input id="settingSupabaseUrl" type="url" placeholder="https://xyz.supabase.co" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md">
-            </label>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm">Public Supabase Anon Key (Optional)</span>
-              <input id="settingSupabaseKey" type="text" placeholder="eyJ... (public anon key only)" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md">
-            </label>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-gutter-sm pt-2">
-            <button type="submit" class="px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:scale-[1.03] transition-transform">
-              Save Settings
-            </button>
-            <button type="button" data-action="toggle-theme" class="px-gutter-lg py-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:border-light-primary">
-              Toggle Dark / Light
-            </button>
-          </div>
+          <button type="submit" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-lime-accent text-on-lime-accent font-label text-title-md hover:scale-[1.03] transition-transform self-start">Save</button>
         </form>
-      </section>
+      </article>
 
-      <section class="lg:col-span-5 flex flex-col gap-gutter-lg">
-        <article class="bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
-          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Exports &amp; Demo Controls</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Download snapshot reports or restore seeded demonstration data at any time.
-          </p>
-          <div class="flex flex-col gap-gutter-sm">
-            <button type="button" data-action="export-json" class="w-full px-gutter-lg py-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-left flex items-center justify-between hover:border-light-primary">
-              <span>Download Full JSON Report</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
-            </button>
-            <button type="button" data-action="export-csv" class="w-full px-gutter-lg py-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-left flex items-center justify-between hover:border-light-primary">
-              <span>Download Records CSV</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_view</span>
-            </button>
-            <button type="button" data-action="confirm-reset-demo" class="w-full px-gutter-lg py-2.5 rounded-full bg-light-error/10 dark:bg-dark-error/15 border border-light-error/30 dark:border-dark-error/30 text-light-error dark:text-dark-error font-label text-label-lg text-left flex items-center justify-between hover:bg-light-error/20">
-              <span>Reset Demo Data</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
-            </button>
-          </div>
-        </article>
-      </section>
+      <article class="bg-light-surface dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Demo data</h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Your posts are saved on this device only. Other phones will not see them.</p>
+        <button type="button" data-action="confirm-reset-demo" class="self-start inline-flex items-center gap-2 min-h-[52px] px-7 rounded-full border border-light-error/50 dark:border-dark-error/50 text-light-error dark:text-dark-error font-label text-title-md hover:bg-light-error/10 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+          <span>Reset demo data</span>
+        </button>
+      </article>
     </section>
 
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- FOOTER (Exact Stitch Footer)                                          -->
-    <!-- ===================================================================== -->
-    <footer data-bloom="fade" class="mt-auto border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
-      <div class="max-w-[1360px] mx-auto px-gutter-lg py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="font-brand text-brand-serif text-light-on-surface dark:text-dark-on-surface" data-brand-name>ProjectName</span>
-          <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Hackathon 2026 Starter Template</span>
-        </div>
-
-        <nav aria-label="Footer" class="flex flex-wrap items-center gap-gutter-lg">
-          <a href="#home" data-nav-view="home" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">Home</a>
-          <a href="#metrics" data-nav-view="metrics" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Feature 1</a>
-          <a href="#analyzer" data-nav-view="analyzer" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Feature 2</a>
-          <a href="#monitor" data-nav-view="monitor" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Feature 3</a>
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <span class="font-brand text-brand-serif text-light-on-surface dark:text-dark-on-surface" data-brand-name>ReturnIt</span>
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-gutter-lg gap-y-2">
+          <a href="#home" data-nav-view="home" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary py-2">Board</a>
+          <a href="#messages" data-nav-view="messages" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary py-2">Messages</a>
+          <a href="#monitor" data-nav-view="monitor" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary py-2">My posts</a>
+          <a href="#metrics" data-nav-view="metrics" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary py-2">Stats</a>
+          <a href="#settings" data-nav-view="settings" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary py-2">Settings</a>
         </nav>
-
-        <div class="flex flex-col md:items-end gap-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          <span class="text-light-on-surface dark:text-dark-on-surface">Dark-First · Bloom Motion System</span>
-          <span id="footerCopyright">© 2026 ProjectName, Hackathon Edition</span>
-        </div>
+        <span id="footerCopyright" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 ReturnIt</span>
       </div>
     </footer>
 
@@ -955,13 +525,13 @@
           <div>
             <div class="flex items-center gap-1.5">
               <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">Bloom AI</span>
-              <span id="mascot-source-badge" class="px-1.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-[10px] leading-none">ONLINE</span>
+              <span id="mascot-source-badge" class="px-1.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-[14px] leading-none">ONLINE</span>
             </div>
-            <p class="font-body text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Context-aware hackathon copilot</p>
+            <p class="font-body text-[13px] text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Context-aware hackathon copilot</p>
           </div>
         </div>
         <div class="flex items-center gap-1">
-          <select id="mascot-provider-select" aria-label="Select AI Provider" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-high px-2 py-0.5 font-label text-[11px]">
+          <select id="mascot-provider-select" aria-label="Select AI Provider" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-high px-2 py-0.5 font-label text-[13px]">
             <option value="local">Local</option>
             <option value="groq">Groq</option>
             <option value="gemini">Gemini</option>
@@ -1076,163 +646,190 @@
       </div>
 
       <div id="command-palette-list" class="p-gutter-sm flex flex-col gap-1">
-        <button type="button" data-cmd-action="load-demo" data-cmd-label="Load Demo Data" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
+        <button type="button" data-cmd-action="post-lost" data-cmd-label="Post a lost item" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
           <div class="flex items-center gap-gutter-md">
-            <span class="material-symbols-outlined text-lime-accent" aria-hidden="true">bolt</span>
+            <span class="material-symbols-outlined text-lime-accent" aria-hidden="true">search_off</span>
             <div>
-              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Load Demo Data</p>
-              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Populate the Live Sandbox and run a sample payload</p>
-            </div>
-          </div>
-          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Run</span>
-        </button>
-
-        <button type="button" data-cmd-action="new-record" data-cmd-label="Create Pipeline Record" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
-          <div class="flex items-center gap-gutter-md">
-            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">add_circle</span>
-            <div>
-              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Create Pipeline Record</p>
-              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Add a new item to the workspace feed</p>
+              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Post a lost item</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tell us what you lost and where</p>
             </div>
           </div>
           <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Add</span>
         </button>
 
-        <button type="button" data-cmd-action="ask-mascot" data-cmd-label="Ask AI Mascot" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
+        <button type="button" data-cmd-action="post-found" data-cmd-label="Post a found item" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">add_circle</span>
+            <div>
+              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Post a found item</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tell us what you found and where</p>
+            </div>
+          </div>
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Add</span>
+        </button>
+
+        <button type="button" data-cmd-action="my-activity" data-cmd-label="My activity" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">sensors</span>
+            <div>
+              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">My activity</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Your items, claims and returns</p>
+            </div>
+          </div>
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Open</span>
+        </button>
+
+        <button type="button" data-cmd-action="open-stats" data-cmd-label="Stats and top helpers" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">monitoring</span>
+            <div>
+              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Stats and top helpers</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Returns, charts and the leaderboard</p>
+            </div>
+          </div>
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Open</span>
+        </button>
+
+        <button type="button" data-cmd-action="ask-mascot" data-cmd-label="Ask Bloom" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
           <div class="flex items-center gap-gutter-md">
             <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">auto_awesome</span>
             <div>
-              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Ask AI Mascot</p>
-              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Open the Bloom AI Cyber-Buddy chat drawer</p>
+              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Ask Bloom</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Open the lost-and-found helper chat</p>
             </div>
           </div>
           <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Open</span>
         </button>
 
-        <button type="button" data-cmd-action="export-summary" data-cmd-label="Export Summary JSON" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
-          <div class="flex items-center gap-gutter-md">
-            <span class="material-symbols-outlined text-success dark:text-dark-secondary" aria-hidden="true">ios_share</span>
-            <div>
-              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Export Summary</p>
-              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Download JSON report &amp; copy to clipboard</p>
-            </div>
-          </div>
-          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Copy</span>
-        </button>
-
-        <button type="button" data-cmd-action="export-csv" data-cmd-label="Export CSV Spreadsheet" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
-          <div class="flex items-center gap-gutter-md">
-            <span class="material-symbols-outlined text-success dark:text-dark-secondary" aria-hidden="true">table_view</span>
-            <div>
-              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Export CSV Report</p>
-              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Download workspace records as CSV</p>
-            </div>
-          </div>
-          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">CSV</span>
-        </button>
-
-        <button type="button" data-cmd-action="open-settings" data-cmd-label="Open Settings & AI Config" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
+        <button type="button" data-cmd-action="open-settings" data-cmd-label="Open settings and profile" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
           <div class="flex items-center gap-gutter-md">
             <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">tune</span>
             <div>
-              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Settings &amp; AI Proxy</p>
-              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Configure app name, Supabase proxy &amp; demo reset</p>
+              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Settings and profile</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nickname, switch student, reset demo data</p>
             </div>
           </div>
           <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Open</span>
         </button>
 
-        <button type="button" data-cmd-action="reset-all" data-cmd-label="Reset All Demo Data" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
+        <button type="button" data-cmd-action="reset-all" data-cmd-label="Reset demo data" class="w-full text-left px-gutter-md py-3 rounded-lg hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 flex items-center justify-between gap-gutter-md transition-colors">
           <div class="flex items-center gap-gutter-md">
             <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">restart_alt</span>
             <div>
-              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Reset All</p>
-              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Restore original seeded demonstration data</p>
+              <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Reset demo data</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Restore the five seed listings</p>
             </div>
           </div>
-          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Reset</span>
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Reset</span>
         </button>
       </div>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- CREATE / EDIT RECORD MODAL                                              -->
+  <!-- POST / EDIT ITEM MODAL                                                  -->
   <!-- ======================================================================= -->
   <div id="record-modal" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-gutter-md bg-dark-background/75 modal-backdrop">
-    <div class="modal-card w-full max-w-lg rounded-xl bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl overflow-hidden">
+    <div class="modal-card w-full max-w-lg max-h-[92vh] flex flex-col rounded-xl bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl overflow-hidden">
       <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
-        <h3 id="recordModalTitle" class="font-headline text-title-lg">Create Record</h3>
+        <h3 id="recordModalTitle" class="font-headline text-title-lg">Post an item</h3>
         <button type="button" data-action="close-modal" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
         </button>
       </div>
-      <form id="recordForm" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <form id="recordForm" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto" novalidate>
         <input type="hidden" id="recordFormId">
-        <label class="flex flex-col gap-1">
-          <span class="font-label text-label-sm">Title *</span>
-          <input id="recordFormTitle" type="text" required maxlength="100" placeholder="e.g. Realtime Fraud Scorer" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-2 font-body text-body-md">
-        </label>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <input type="hidden" id="recordFormType" value="lost">
+
+        <div id="lf-type-toggle" role="group" aria-label="Lost or found" class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-lf-action="set-type" data-lf-type="lost" aria-pressed="true" class="px-gutter-md py-2.5 rounded-lg border-2 border-light-primary dark:border-dark-primary bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-lg">I lost something</button>
+          <button type="button" data-lf-action="set-type" data-lf-type="found" aria-pressed="false" class="px-gutter-md py-2.5 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">I found something</button>
+        </div>
+
           <label class="flex flex-col gap-1">
-            <span class="font-label text-label-sm">Category</span>
-            <select id="recordFormCategory" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-2 font-body text-body-md"></select>
+            <span class="font-label text-label-lg">Item name *</span>
+            <input id="recordFormTitle" type="text" required maxlength="60" autocomplete="off" placeholder="Blue steel water bottle" class="w-full min-h-[48px] rounded-md border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-3 font-body text-body-md">
           </label>
-          <label class="flex flex-col gap-1">
-            <span class="font-label text-label-sm">Status</span>
-            <select id="recordFormStatus" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-2 font-body text-body-md"></select>
+        <div id="lf-suggest" class="hidden"></div>
+
+          <div class="flex flex-col gap-1.5" role="group" aria-labelledby="lf-cat-label">
+            <span id="lf-cat-label" class="font-label text-label-lg">Category *</span>
+            <div id="lf-cat-picker" class="flex flex-wrap gap-2"></div>
+            <select id="recordFormCategory" class="hidden" tabindex="-1" aria-hidden="true"></select>
+          </div>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg">Where *</span>
+            <input id="recordFormWhere" type="text" required maxlength="80" autocomplete="off" placeholder="Near the swings, Playground" class="w-full min-h-[48px] rounded-md border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-3 font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg">When *</span>
+            <div id="lf-when-quick" class="flex flex-wrap gap-2"></div>
+            <input id="recordFormWhen" type="date" required class="w-full min-h-[48px] rounded-md border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-3 font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg">Short description *</span>
+            <textarea id="recordFormSummary" rows="3" maxlength="300" placeholder="Mera blue bottle, lid pe stickers hain" class="w-full min-h-[48px] rounded-md border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-3 font-body text-body-md"></textarea>
+          </label>
+        <p id="lf-found-hint" class="hidden font-label text-label-lg text-light-primary dark:text-dark-primary">Keep one detail out of the post. You will use it to check the owner.</p>
+        <details class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <summary class="font-label text-label-lg cursor-pointer min-h-[44px] flex items-center">More details (helps us find matches)</summary>
+          <div class="flex flex-col gap-gutter-md pt-gutter-md">
+          <div class="flex flex-col gap-1.5" role="group" aria-labelledby="lf-col-label">
+            <span id="lf-col-label" class="font-label text-label-lg">Colour</span>
+            <div id="lf-colour-picker" class="flex flex-wrap gap-2"></div>
+            <select id="recordFormColour" class="hidden" tabindex="-1" aria-hidden="true"></select>
+          </div>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg">Zone</span>
+            <select id="recordFormZone" class="w-full min-h-[48px] rounded-md border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-3 font-body text-body-md"></select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg">Time</span>
+            <input id="recordFormTime" type="time" class="w-full min-h-[48px] rounded-md border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-3 font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg">Keywords (separate with commas)</span>
+            <input id="recordFormTags" type="text" autocomplete="off" placeholder="steel, stickers" class="w-full min-h-[48px] rounded-md border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-3 font-body text-body-md">
+          </label>
+          </div>
+        </details>
+
+        <div class="flex flex-col gap-2">
+          <label for="recordFormPhoto" class="font-label text-label-lg">Photo (optional, item only, no faces)</label>
+          <input id="recordFormPhoto" type="file" accept="image/jpeg,image/png,image/webp" class="font-body text-body-md">
+          <div id="lf-photo-preview" class="hidden flex items-center gap-gutter-md"></div>
+          <label class="inline-flex items-center gap-2 font-body text-body-md">
+            <input id="recordFormHidePhoto" type="checkbox" class="w-5 h-5 rounded">
+            <span>Hide the photo from other students</span>
           </label>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-          <label class="flex flex-col gap-1">
-            <span class="font-label text-label-sm">Score (%)</span>
-            <input id="recordFormScore" type="number" min="0" max="100" step="0.1" value="95" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-2 font-body text-body-md">
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="font-label text-label-sm">Latency (ms)</span>
-            <input id="recordFormLatency" type="number" min="1" max="60000" value="28" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-2 font-body text-body-md">
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="font-label text-label-sm">Owner</span>
-            <input id="recordFormOwner" type="text" value="Team" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-2 font-body text-body-md">
-          </label>
-        </div>
-        <label class="flex flex-col gap-1">
-          <span class="font-label text-label-sm">Summary</span>
-          <textarea id="recordFormSummary" rows="3" placeholder="Brief description of what this item does..." class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-2 font-body text-body-md"></textarea>
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="font-label text-label-sm">Tags (comma-separated)</span>
-          <input id="recordFormTags" type="text" placeholder="edge, ai, demo" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-3.5 py-2 font-body text-body-md">
-        </label>
-        <p id="recordFormError" class="hidden text-label-sm text-light-error dark:text-dark-error"></p>
+        <p id="lf-id-notice" class="hidden font-label text-label-sm text-amber-warm">ID cards can have private details. Don’t type ID numbers, and keep the photo hidden.</p>
+
+        <p id="recordFormError" role="alert" class="hidden text-label-sm text-light-error dark:text-dark-error"></p>
         <div class="flex items-center justify-end gap-gutter-sm pt-2">
-          <button type="button" data-action="close-modal" class="px-gutter-md py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Cancel</button>
-          <button type="submit" class="px-gutter-lg py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Save Record</button>
+          <button type="button" data-action="close-modal" class="min-h-[48px] px-gutter-lg rounded-full border border-light-outline dark:border-dark-outline font-label text-label-lg">Cancel</button>
+          <button type="submit" id="recordFormSubmit" class="min-h-[48px] px-gutter-xl rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Post</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- RECORD DETAIL VIEW MODAL                                                -->
+  <!-- ITEM DETAIL MODAL (details, matches, claim, chat)                       -->
   <!-- ======================================================================= -->
   <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-gutter-md bg-dark-background/75 modal-backdrop">
-    <div class="modal-card w-full max-w-lg rounded-xl bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl overflow-hidden">
+    <div class="modal-card w-full max-w-lg max-h-[92vh] flex flex-col rounded-xl bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl overflow-hidden">
       <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
         <div>
           <span id="detailModalCategory" class="font-label text-label-sm text-light-primary dark:text-dark-primary">CATEGORY</span>
-          <h3 id="detailModalTitle" class="font-headline text-title-lg">Record Details</h3>
+          <h3 id="detailModalTitle" class="font-headline text-title-lg">Item details</h3>
         </div>
         <button type="button" data-action="close-modal" aria-label="Close detail dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
         </button>
       </div>
-      <div id="detailModalBody" class="p-gutter-lg flex flex-col gap-gutter-md"></div>
-      <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
-        <button type="button" id="detailEditBtn" class="px-4 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-light-primary">Edit</button>
-        <button type="button" data-action="close-modal" class="px-5 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Done</button>
-      </div>
+      <div id="detailModalBody" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto"></div>
+      <div id="detailModalFooter" class="px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-2"></div>
     </div>
   </div>
 
@@ -1244,8 +841,8 @@
       <h3 id="confirmModalTitle" class="font-headline text-title-lg">Confirm Action</h3>
       <p id="confirmModalMessage" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Are you sure?</p>
       <div class="flex items-center justify-end gap-gutter-sm pt-2">
-        <button type="button" data-action="close-modal" class="px-4 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Cancel</button>
-        <button type="button" id="confirmModalAcceptBtn" class="px-5 py-2 rounded-full bg-light-error text-light-on-error dark:bg-dark-error dark:text-dark-on-error font-label text-label-sm">Confirm</button>
+        <button type="button" data-action="close-modal" class="min-h-[48px] px-gutter-lg rounded-full border border-light-outline dark:border-dark-outline font-label text-label-lg">Cancel</button>
+        <button type="button" id="confirmModalAcceptBtn" class="min-h-[48px] px-gutter-lg rounded-full bg-light-error text-light-on-error dark:bg-dark-error dark:text-dark-on-error font-label text-label-lg">Confirm</button>
       </div>
     </div>
   </div>
