@@ -117,7 +117,7 @@ ReturnIt has no dependencies to install. You only need a static file server.
 ### Option 1: Python
 
 ```powershell
-cd "C:\Users\Jay\Downloads\Hackthon\returnit"
+cd returnit
 python -m http.server 8080
 ```
 
@@ -126,7 +126,7 @@ Open <http://localhost:8080>.
 ### Option 2: Node.js (included preview server)
 
 ```powershell
-cd "C:\Users\Jay\Downloads\Hackthon\returnit"
+cd returnit
 node qa/preview.cjs
 ```
 
@@ -287,7 +287,7 @@ No npm packages are needed to run the app. Node.js is used only for the optional
 
 ## Contributing
 
-1. Read `AGENTS.md` and `PRODUCT.md` first.
+1. Read this README first, especially Project Structure.
 2. Keep the app framework-free and build-free.
 3. Use `textContent` (not `innerHTML`) when you display user-provided text.
 4. Keep the global module names and the script load order unchanged.
