@@ -177,6 +177,7 @@ returnit/
 ├── js/
 │   ├── config.js           # All branding, categories, colours, zones, points and copy
 │   ├── state.js            # Data model, demo seed data, validation and migration
+│   ├── sync.js             # Optional Supabase sync of board posts
 │   ├── match.js            # Match scoring, search normalising and contact-detail guard
 │   ├── engine.js           # Business logic: posts, chats, returns, points, reports, export
 │   ├── photo.js            # Photo resizing and compression
@@ -191,6 +192,7 @@ returnit/
 │   └── regression.cjs      # Automated checks (Node.js)
 ├── supabase/
 │   ├── ai-budget.sql       # Database table for the optional cloud AI usage budget
+│   ├── records.sql         # Database table that shares board posts between devices
 │   └── functions/ai-proxy/ # Optional cloud AI proxy (Supabase Edge Function)
 ├── test-groq-integration.js  # Optional console script to check the cloud AI proxy
 ├── GEMINI.md               # Notes for AI coding agents
@@ -219,6 +221,18 @@ Almost everything a school might want to change is in **`js/config.js`**:
 | `strings` | Every message students see, such as errors and hints |
 
 Keep one string per concept, and keep secrets out of this file (see [Optional Cloud AI](#optional-cloud-ai)).
+
+---
+
+## Share the board with Supabase
+
+Posts are saved in each browser by default. To share one board across phones:
+
+1. Open your Supabase project, go to **SQL Editor**, and run `supabase/records.sql`.
+2. Put your project URL and publishable key in `js/config.js` under `supabase` (`sync: true`).
+3. Open the app on two devices. A post made on one appears on the other within about 8 seconds.
+
+If the table is missing or you are offline, the app keeps working from local storage. Run `node qa/sync.cjs` to test the sync logic without a network.
 
 ---
 
@@ -261,7 +275,7 @@ The **Settings** page shows how much storage this device is using.
 
 ReturnIt is a working prototype for a hackathon. Be clear about these limits:
 
-- **One device at a time.** Posts and chats are stored per browser, so two phones do not share data. A real launch needs a shared backend (for example Supabase tables with login).
+- **Only posts are shared.** With Supabase sync on, everyone sees the same board, but claims and chats stay on each device because there is no login yet. Anyone with the public key can edit posts. Supabase Auth plus per-user policies is the next step.
 - **No real sign-in.** Students are chosen with the demo switcher.
 - **Not built yet:** image recognition for matching photos, a map of places, a printable QR poster, a return-photo confirmation, a reason picker for reports, and a teacher or admin mode.
 - **Manual checks still needed:** real photo upload on a phone, the light theme, real phones, and hand-typed interaction across all screens.

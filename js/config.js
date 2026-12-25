@@ -44,7 +44,8 @@
       // Server-side secrets stay in the Edge Function environment.
       url: 'https://fvfzsgzijyczctkhowth.supabase.co',
       anonKey: 'sb_publishable_Xzeh0VkMhML8QYtu5KV4iw_6J2PwxY-',
-      proxyFunction: 'ai-proxy'
+      proxyFunction: 'ai-proxy',
+      sync: true // share board posts via supabase/records.sql (off if the table is missing)
     },
 
     ai: {
