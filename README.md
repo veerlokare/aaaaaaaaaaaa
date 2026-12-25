@@ -174,7 +174,6 @@ Layout, photo upload and light-theme checks are done by hand in a browser. See t
 returnit/
 ├── index.html              # The single-page app shell (all screens)
 ├── styles.css              # Visual design, responsive layout and component styles
-├── PRODUCT.md              # Product context and design principles
 ├── js/
 │   ├── config.js           # All branding, categories, colours, zones, points and copy
 │   ├── state.js            # Data model, demo seed data, validation and migration
@@ -194,7 +193,6 @@ returnit/
 │   ├── ai-budget.sql       # Database table for the optional cloud AI usage budget
 │   └── functions/ai-proxy/ # Optional cloud AI proxy (Supabase Edge Function)
 ├── test-groq-integration.js  # Optional console script to check the cloud AI proxy
-├── AGENTS.md               # Notes for AI coding agents
 ├── GEMINI.md               # Notes for AI coding agents
 ├── README.md               # This file
 └── .gitignore
